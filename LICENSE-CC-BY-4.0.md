@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Bibek Nagpal.
 
-The manuscript source and compiled PDF in `paper/` (except `paper/ima-authoring-template.cls`), the
+The manuscript source and compiled PDF in `paper/` (except `paper/ima-authoring-template.cls` and `paper/abbrvnat.bst`), the
 figures and computed data in `results/`, and the documentation in `docs/` are licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**.
 

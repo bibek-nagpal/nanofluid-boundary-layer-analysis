@@ -35,7 +35,7 @@ the Lean docstrings, and gives the formal status of each result.
 ## Repository layout
 ```
 paper/          manuscript: main.tex, references.bib, figures/, compiled main.pdf,
-                ima-authoring-template.cls (OUP class, LPPL; see "Licence")
+                ima-authoring-template.cls (official OUP class, LPPL) and abbrvnat.bst (natbib, LPPL)
 src/            library modules: closures, BVP solvers, quadrature, exact and explicit solutions, helpers
 experiments/    study scripts (each writes results/data/*), figure scripts, run_all.py, symbolic/
 tests/          test_quick.py (seconds) and verify_claims.py (every quoted number, about 1 min)
@@ -95,8 +95,9 @@ independently reviewed. The paper cites version 1.0.0, commit d7056c9.
 - Code (`src/`, `experiments/`, `tests/`): MIT, see `LICENSE`.
 - Manuscript text, figures, computed data and documentation (`paper/` except the class file, `results/`,
   `docs/`): CC BY 4.0, see `LICENSE-CC-BY-4.0.md`.
-- `paper/ima-authoring-template.cls`: © Oxford University Press, distributed unmodified under the LaTeX
-  Project Public License 1.2 or later, as stated in the file.
+- `paper/ima-authoring-template.cls` (© Oxford University Press, from the official IMA authoring-template
+  bundle) and `paper/abbrvnat.bst` (natbib, © P. W. Daly) are distributed unmodified under the LaTeX
+  Project Public License, as stated in the files.
 
 ## Citation
 See `CITATION.cff`.

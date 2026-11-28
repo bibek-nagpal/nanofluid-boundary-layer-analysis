@@ -1,5 +1,5 @@
 %%
-%% Copyright 2024 OXFORD UNIVERSITY PRESS
+%% Copyright 2021 OXFORD UNIVERSITY PRESS
 %%
 %% This file is part of the 'ima-authoring-template Bundle'.
 %% ---------------------------------------------
@@ -19,8 +19,8 @@
 %%
 
 \newcommand\classname{ima-authoring-template}
-\newcommand\lastmodifieddate{2024/05/16}
-\newcommand\versionnumber{1.01}
+\newcommand\lastmodifieddate{2021/12/18}
+\newcommand\versionnumber{1.0}
 
 \NeedsTeXFormat{LaTeX2e}[2001/06/01]
 \ProvidesClass{\classname}[\lastmodifieddate\space\versionnumber]
@@ -735,8 +735,6 @@
 \if@imatrm
 \journaltitle{Transactions of Mathematics and Its Applications}
 \else
-% added by Overleaf, May 16, 2024 as default
-\journaltitle{IMA journal title (to be updated during typesetting)}
 \fi\fi\fi\fi\fi\fi\fi
 
 \def\@boxedtext{}
