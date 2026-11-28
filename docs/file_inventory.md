@@ -46,9 +46,9 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `paper/figures/fig6_truncation_dependence.pdf` | 29368 | 0282d9d2261ed4f5 | manuscript |
 | `paper/figures/fig7_benchmark_truncation.pdf` | 21060 | 13a29aec74a1a3ce | manuscript |
 | `paper/ima-authoring-template.cls` | 83009 | 58305dbce09c1e88 | manuscript |
-| `paper/main.pdf` | 477998 | 766788fa10ff6e98 | manuscript |
+| `paper/main.pdf` | 477984 | fbd50fd8aa60337d | manuscript |
 | `paper/main.tex` | 86748 | b4048d49b47f17c7 | manuscript |
-| `paper/references.bib` | 10270 | 712cd5c0fdeebee4 | manuscript |
+| `paper/references.bib` | 10254 | 35cacc221f70860a | manuscript |
 | `pytest.ini` | 27 | c809c969ec7e11b9 | repository metadata |
 | `requirements-lock.txt` | 126 | a2191f240e718fb0 | repository metadata |
 | `requirements.txt` | 257 | 010a0fd0d0736e69 | repository metadata |
