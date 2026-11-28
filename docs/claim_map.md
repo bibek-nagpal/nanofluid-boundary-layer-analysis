@@ -19,8 +19,8 @@ Lean names are `File.lean: declaration`, namespace `Nanofluid.*`.
 | Prop. 5.1(c) | Prop. 2(c) | curved stagnation decay | F | `ModeBounds.prop2c` |
 | Prop. 5.1, last sentence | Prop. 2, non-uniqueness | Nu takes every real value | F | `prop2a_family, prop2b_family, prop2c_family` (uses `GlobalODE`) |
 | Def. 5.2 | Def. 1 | selected problem | — | definition |
-| Prop. 5.3 | Prop. 3 | selected problem; unique truncated solution for large L; C¹ convergence; resonance |H_L′(0)| → ∞; explicit error D/I(L) for F = ξ | F | `SelectedGeneral.prop3_selected, prop3_truncation, prop3_nusselt, prop3_resonance`; `Truncation.truncation_converges` |
-| Rem. 5.4 | Rem. 1 | Levinson, curved geometries | — | not formalized |
+| Prop. 5.3 | Prop. 3 | selected problem; unique truncated solution for large L; C¹ convergence; resonance |H_L′(0)| → ∞; item 3 (outer amplitude 𝒞) under H_f(0) ≠ 0; explicit error D/I(L) for F = ξ | F | `SelectedGeneral.prop3_selected, prop3_truncation, prop3_nusselt, prop3_resonance`; `Truncation.truncation_converges` |
+| Rem. 5.4 | Rem. 1 | Levinson, curved geometries (the repeated-root case q = ε²κ²/4 is no longer asserted) | — | not formalized |
 | Def. 5.5 | — (new; was "posed in L²_ρ") | start-up solution class, cold start as an L²_ρ trace | — | the Lean class `Uniqueness.StartupClass` |
 | Lemma 5.6 | — (new) | uniqueness of the start-up solution, any continuous drift | F | `Uniqueness.halfline_unique, startup_class_unique` |
 | Prop. 5.7 | Prop. 4, first sentence | Dirichlet spectrum q₁ < q₂ < ⋯ → ∞, simple, positive ground state, increasing zero counts; eigenvalue ⇔ H_f(0) = 0 | F (ODE form) | `Spectrum.prop4_spectrum`, `StartupSpectral.prop4_eigen`, `GroundStateExistence.exists_groundState`. The operator T (text after Prop. 5.7) is **not** formalized |
