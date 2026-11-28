@@ -1,0 +1,5 @@
+1.5 sphere 0.4286 prolate e=5 0.4318 needle limit 0.4333
+9.79 sphere 2.2366 prolate e=5 3.1035 needle limit 4.0162
+65.3 sphere 2.8663 prolate e=5 6.0374 needle limit 22.7264
+654 sphere 2.9863 prolate e=5 7.2196 needle limit 218.9959
+Jensen inequality holds in all cases: True

@@ -1,0 +1,604 @@
+%% Manuscript prepared with the IMA authoring template (ima-authoring-template.cls, OUP, v1.01).
+%% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[namedate,webpdf,imamat]{ima-authoring-template}
+
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+\theoremstyle{thmstyletwo}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\knf}{k_{\mathrm{nf}}}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\Pran}{\mathrm{Pr}}
+\newcommand{\Hsel}{H_{\mathrm{sel}}}
+\newcommand{\Lr}{L^2_\rho}
+\newcommand{\alttext}[1]{\par\smallskip{\footnotesize\noindent Alt text: #1\par}}
+
+\begin{document}
+
+\DOI{DOI HERE}
+\copyrightyear{2026}
+\vol{00}
+\pubyear{2026}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Paper}
+\copyrightstatement{Published by Oxford University Press on behalf of the Institute of Mathematics and its Applications. All rights reserved.}
+\firstpage{1}
+
+\title[Reliability of particle-shape rankings in nanofluid boundary-layer models]{Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity sensitivity, internal heating and far-field consistency}
+
+\author{Bibek Nagpal*
+\address{\orgname{[Affiliation to be supplied by the author]}, \orgaddress{\street{[Postal address]}, \country{[Country]}}}}
+
+\authormark{B. Nagpal}
+
+\corresp[*]{Corresponding author: \href{mailto:[e-mail address]}{[e-mail address to be supplied by the author]}}
+
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+\abstract{Similarity solutions of nanofluid boundary layers are routinely used to rank particle shapes by their heat transfer. We ask when such a ranking is a property of the model, rather than of an unstated closure, heating parameterization or computational choice, taking as motivating case a nanolayer model of magnetite--water flow near a stagnation point on a curved stretching surface. For a fixed flow and a source-free energy equation we prove $0<\partial\ln\Nu/\partial\ln\knf<\knf/(\knf+\mathrm{Ra})$, so conductivity differences reach the Nusselt number with the same sign and a compressed magnitude; for uncoated long cylinders at dilute order, the closure ranking is decided by the assumed orientation distribution. With a heat source proportional to the temperature excess, the ambient condition does not determine the temperature. For stagnation-point and curved-sheet drifts we classify the far-field modes, show that finite-domain computations implicitly remove the slowly decaying mode, and prove that the solution this selects is the long-time limit of a cold start-up exactly when the source lies below the principal Dirichlet eigenvalue $q_1$. For linear drift the start-up problem is solved explicitly: it is well posed, it converges at the sharp rate $e^{-(q_1-q)t}$, and the deviation has an explicit limit profile. For equal stretching and free-stream rates the selected Nusselt number is explicit, and a conductivity reversal at fixed source parameter disappears at fixed dimensional heating coefficient without suction. Finally, the curved stagnation formulation with a uniform free stream forces a logarithmically growing pressure, and a widely repeated curved-sheet benchmark is a truncation value. The theorems are formalized in the Lean~4 proof assistant.}
+
+\keywords{nanofluids; boundary layers; similarity solutions; non-uniqueness; Sturm--Liouville problems; Hermite functions; heat equation; formal verification.}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Similarity reductions of nanofluid boundary-layer flows are widely used to compare how volume fraction, particle shape and other parameters alter heat transfer. A statement such as ``shape~X transfers more heat than shape~Y'' rests on three ingredients: a closure for the effective conductivity $\knf$; a parameterization of the remaining physics, such as volumetric heat sources; and a boundary-value problem (BVP) on a semi-infinite domain, solved numerically on a truncated one. General criticisms of such modelling, including inconsistent equations and unrealistic parameters, were made by \citet{Myers2017}. We ask a narrower question:
+\begin{quote}\itshape
+Under what conditions is a predicted spherical-versus-cylindrical heat-transfer ranking determined by the model, and how does it depend on the conductivity closure, the particle orientation, the heating parameterization and the mathematical completion of the boundary-value problem?
+\end{quote}
+
+\paragraph{Motivating case.} \citet{Sandeep2026} consider Fe$_3$O$_4$--water flow near a stagnation point on a curved stretching surface, use nanolayer closures attributed to \citet{Murshed2008}, and report higher heat transfer for spherical particles. A related study \citep{Dawar2024} reports the opposite ranking for alumina; material, boundary conditions and the cylindrical closure differ, so the two results are not directly comparable. Several inputs of \citet{Sandeep2026} are not reported, and we do not reproduce its numbers. We analyse its printed closures and equations, and we study the question above on two reference configurations of the same model class for which the relevant problems are well defined or can be made so.
+
+\paragraph{Prior work.} The effective-medium content is classical \citep{Maxwell1891,HamiltonCrosser1962,Nan1997,KangMilton2008}, and linearized radiation acts as a modified conductivity \citep{MagyariPantokratoras2011}. The nanolayer model of \citet{Leong2006} has been disputed in print \citep{Doroodchi2009,Murshed2010}; we report only algebraic properties of the printed formulas. For a heat source proportional to the temperature excess and a constant transverse velocity, \citet{MagyariChamkha2010} showed that the temperature problem has a one-parameter family of solutions with undetermined Nusselt number, identified the repeated-root threshold, and noted that suppressing one exponential mode is an additional assumption. We do not claim that phenomenon.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A sensitivity bound for the conductivity dependence of the Nusselt number in source-free problems, with a finite-difference form that bounds shape-induced Nusselt differences (Proposition~\ref{prop:bound}, Corollary~\ref{cor:finite}).
+\item For temperature-proportional sources: the mode structure for the variable drifts of stagnation-point and curved-sheet flows; the identification of what finite-domain computations implicitly impose; and a characterization of that condition as the long-time limit of a cold start-up (Propositions~\ref{prop:nonunique}--\ref{prop:startup}). The start-up problem is shown to have at most one solution for every continuous drift (Lemma~\ref{lem:unique}). The Dirichlet spectrum is obtained by Sturm oscillation theory under a weak hypothesis on the drift (Proposition~\ref{prop:spectrum}).
+\item For linear drift, an explicit solution of the start-up problem with the sharp convergence rate and the exact limit profile of the deviation (Theorem~\ref{thm:explicit}).
+\item For the exactly solvable stagnation case, the sign structure of the selected solution, an exact conductivity-reversal criterion with certified thresholds, and the observation that the reversal depends on which heating parameter is held fixed (Proposition~\ref{prop:exact}, Corollary~\ref{cor:fixedC}).
+\item Far-field consistency results for the curved stagnation formulation and a benchmark truncation diagnosis (Propositions~\ref{prop:pressure}--\ref{prop:energy}, Section~\ref{sec:numerics}).
+\item A formalization of the theorems in the Lean~4 proof assistant \citep{deMouraUllrich2021} with the Mathlib library \citep{Mathlib2020}, checked by Lean's kernel (Section~\ref{sec:formal}). Several hypotheses turned out to be unnecessary, and the formal statements are the more general ones given here.
+\end{enumerate}
+Table~\ref{tab:status} lists the results with their status.
+
+\begin{table}[t]\centering\small
+\caption{Results and their status. T = theorem (stated hypotheses), A = algebraic or symbolic, N = numerical, I = modelling interpretation, K = known (cited). Formal: \checkmark\ = formalized in Lean as stated (or more generally); $\circ$ = formalized in the cases indicated in the text; -- = not formalized.}\label{tab:status}
+\begin{tabular}{p{0.66\textwidth}p{0.14\textwidth}c}\toprule
+Result & Status & Formal\\\midrule
+Printed spherical closure fails $\phi\to0$; one-exponent correction & A & \checkmark\\
+Dilute sphere--cylinder ranking decided by orientation; threshold $\langle\cos^2\theta\rangle=1/(r+2)$ & K + A & \checkmark\\
+Source-free sensitivity bound and finite-difference corollary & T (\ref{prop:bound}, \ref{cor:finite}) & \checkmark\\
+Shape differences compressed by factors $0.12$--$0.20$ in the reference flows & N & --\\
+Non-uniqueness with temperature-proportional source, constant drift & K & --\\
+Mode structure for linear and curved drift; truncation imposes zero slow amplitude & T (\ref{prop:nonunique}--\ref{prop:select}) & \checkmark\\
+Uniqueness of the start-up solution, every continuous drift & T (\ref{lem:unique}) & \checkmark\\
+Dirichlet spectrum $q_1<q_2<\cdots\to\infty$, simple, positive ground state & T (\ref{prop:spectrum}) & \checkmark\\
+Selected solution $=$ cold start-up limit iff $q<q_1$; positivity iff $q<q_1$ & T (\ref{prop:startup}) & $\circ$\\
+Linear drift: explicit start-up solution, sharp rate, limit profile & T (\ref{thm:explicit}) & \checkmark\\
+Exact selected $\Nu$ ($\lambda=1$); sign structure; reversal threshold at fixed $B$; certified values & T (\ref{prop:exact}) & \checkmark\\
+No reversal at fixed dimensional heating ($S=0$) & T (\ref{cor:fixedC}) & \checkmark\\
+Reversal at fixed dimensional heating only for $\mu>1$ when $S>0$ & N & --\\
+Reversal thresholds for stretching ratio $3$ under both controls & N & --\\
+Printed pressure-free momentum equation inconsistent with its parent equations & A (\ref{obs:elim}) & \checkmark\\
+Pressure growth; non-existence for $M=0$; free-stream sources incompatible with $H\to0$ & T (\ref{prop:pressure}--\ref{prop:energy}) & \checkmark\\
+Curved-sheet value $1.15763$ reproduced by truncation at $\xi_\infty=10$ & N & --\\
+Sphere advantage in \citet{Sandeep2026} consistent with its aligned-cylinder closure & I & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model class and reference configurations}\label{sec:model}
+
+The flow is written in curvilinear coordinates with similarity variable $\xi$, stream function $F(\xi)$, temperature $H(\xi)$ and curvature parameter $\kappa$; $R=\xi+\kappa$. The property ratios are
+\[A_1=\frac{\rho_{\mathrm{nf}}}{\rho_f},\ A_2=\frac{\mu_{\mathrm{nf}}}{\mu_f},\ A_3=\frac{\sigma_{\mathrm{nf}}}{\sigma_f},\ A_4=\frac{(\rho\beta)_{\mathrm{nf}}}{(\rho\beta)_f},\ A_5=\frac{(\rho c_p)_{\mathrm{nf}}}{(\rho c_p)_f},\ A_6=\frac{\knf}{k_f}.\]
+The radial and tangential momentum equations and the energy equation are \citep[Eqs.~(11)--(13)]{Sandeep2026}
+\begin{gather}
+P'=\frac{A_1F'^2}{R},\label{eq:radial}\\
+\frac{2\kappa P}{R}=G:=-A_1\frac{\kappa}{R}\Bigl(F'^2-FF''-\frac{FF'}{R}\Bigr)-A_3M(F'-1)+A_4\mathrm{Gr}\,H+A_2\Bigl(F'''+\frac{F''}{R}-\frac{F'}{R^2}\Bigr),\label{eq:tangential}\\
+D\Bigl(H''+\frac{H'}{R}\Bigr)+A_3\mathrm{Br}\,MF'^2+\frac{A_1A_6}{A_2}(AF'+BH)+A_5\Pran\frac{\kappa}{R}FH'=0,\qquad D=A_6+\mathrm{Ra},\label{eq:energy}
+\end{gather}
+with $F(0)=S$, $F'(0)=\lambda$, $H(0)=1$, $F'(\infty)=1$, $F''(\infty)=0$, $H(\infty)=0$, and $\Nu\,\mathrm{Re}^{-1/2}=-DH'(0)$, which we denote $\Nu$. The volumetric source is modelled as $q'''\propto\knf\,[A(T_w-T_\infty)F'+B(T-T_\infty)]$, so the coefficient of $H$ in~\eqref{eq:energy},
+\[C:=\frac{A_1A_6B}{A_2},\]
+contains $A_6$. Particle shape enters only through $A_6$. We write
+\begin{equation}
+\varepsilon=\frac{A_5\Pran}{D},\qquad q=\frac{C}{D}=\frac{A_1A_6B}{A_2D},\qquad \mu=\frac{q}{\varepsilon}=\frac{A_1A_6B}{A_2A_5\Pran}.\label{eq:params}
+\end{equation}
+
+\paragraph{Reference configurations.} Both take $\mathrm{Gr}=0$, so the flow does not depend on $A_6$.
+\begin{itemize}
+\item[\textbf{W1}] Flat stagnation-point flow on a stretching sheet ($\kappa\to\infty$), $A_2F'''+A_1(FF''-F'^2+1)-A_3M(F'-1)=0$, with $\lambda=3$, $S=0.5$, $M=1$ unless stated. For $\lambda=1$ the flow is exactly $F=\xi+S$ for every $M$.
+\item[\textbf{W2}] Curved stretching sheet without free stream ($F'(\infty)=0$, magnetic term $-A_3MF'$), with $\kappa=5$, $\lambda=1$, $S=0.5$, $M=1$.
+\end{itemize}
+We use the Fe$_3$O$_4$--water properties of \citet{Sandeep2026} ($r=k_p/k_f=9.79$), $\Pran=6.2$, $\mathrm{Ra}=0.5$ and $\phi\le0.05$ unless stated; for the nanolayer, $k_l=3k_f$ as in \citet{Sandeep2026} and an illustrative $h/a=0.1$.
+
+\section{Conductivity sensitivity without volumetric sources}\label{sec:propagation}
+
+\begin{proposition}[Sensitivity bound]\label{prop:bound}
+Take \eqref{eq:energy} with $\mathrm{Br}=A=B=0$ and $\mathrm{Ra}\ge0$, at finite $\kappa$ or in the flat limit, with a flow that does not depend on $A_6$. Assume that $F$ is continuous, nondecreasing and not constant, with $F(0)\ge0$. Then
+\[0<\frac{\partial\ln\Nu}{\partial\ln A_6}=\frac{A_6}{D}\bigl(1-\langle u\rangle\bigr)<\frac{A_6}{D},\]
+where $u(s)=\varepsilon\kappa\int_0^sF\,ds'$ with $s=\ln(R/\kappa)$ (flat: $u=\varepsilon\int_0^\xi F$), and $\langle u\rangle=\int_0^\infty ue^{-u}ds\big/\int_0^\infty e^{-u}ds$.
+\end{proposition}
+\begin{proof}
+The equation becomes $(RH')'+\varepsilon\kappa FH'=0$, so $RH'=w_0e^{-u}$ for every solution, and
+\[\Nu=\frac{D}{\kappa I},\qquad I=\int_0^\infty e^{-u}ds\qquad(\text{flat: }\Nu=D/I).\]
+Since $\partial\ln\varepsilon/\partial\ln A_6=-A_6/D$ and $\partial\ln I/\partial\ln\varepsilon=-\langle u\rangle$ (differentiation under the integral sign), the formula follows. Next, $du/ds=\varepsilon\kappa F$ is nondecreasing, so $u$ is convex with $u(0)=0$ and $u\le s\,u_s$, $u_s=du/ds$. Integrating by parts, $I=\int_0^\infty s\,u_s e^{-u}ds\ge\int_0^\infty ue^{-u}ds$, so $\langle u\rangle\le1$, with equality only if $u$ is linear, i.e.\ $F$ is constant. Finally $u\ge0$, $u\not\equiv0$ give $\langle u\rangle>0$.
+\end{proof}
+For a fixed volume fraction the flow is the same for every conductivity closure, so integrating the bound along $A_6$ compares particle shapes rigorously:
+
+\begin{corollary}[Finite shape differences]\label{cor:finite}
+Under the hypotheses of Proposition~\ref{prop:bound}, if two closures give $A_6^{s}>A_6^{c}$ at the same $\phi$, then
+\[0<\ln\frac{\Nu^{s}}{\Nu^{c}}<\ln\frac{A_6^{s}+\mathrm{Ra}}{A_6^{c}+\mathrm{Ra}}.\]
+\end{corollary}
+
+We evaluate $\Nu$ and the elasticity directly from the quadrature in the proof, with the far-field tail included analytically (Gaussian in W1; $F\to F_\infty$ in W2); no thermal BVP is solved. Because the W2 temperature decays only algebraically, like $R^{1-a}$ with $a=1+A_5\Pran\kappa F_\infty/D$, a truncation $H(L)=0$ at moderate $L$ overestimates the elasticity at low $\Pran$ (by $0.15$ at $L=30$). Over the grid $\Pran\in\{0.7,2,6.2,15\}$, $\mathrm{Ra}\in\{0,0.5,2\}$, $A_6\in\{1.05,1.3,1.8\}$ in W1 and W2 ($72$ cases) the elasticity lies in $[0.021,0.342]$, at most $37\%$ of the bound (Fig.~\ref{fig:prop}b).
+
+\section{Conductivity closures, orientation and shape rankings}\label{sec:closures}
+
+With $g=k_l/k_f$, $\alpha=1+h/(2a)$ and $\beta=1+h/a$, the printed spherical closure of \citet{Sandeep2026} is
+\begin{equation}
+\frac{\knf}{k_f}=\frac{g\phi(r-g)(2\alpha^3-\beta^3+1)+\bigl((g-1)\phi\beta^3+1\bigr)\alpha^3(r+2g)}{\alpha^{p}(r+2g)-(\alpha^3+\beta^3-1)(r-g)\phi},\qquad p=2\ \text{(printed)}.\label{eq:murshed}
+\end{equation}
+
+\begin{observation}[Printed closure]\label{obs:typo}
+For $p=2$, the limit $\phi\to0$ gives $\knf/k_f=\alpha$; for $p=3$ it gives $1$. Both forms are homogeneous of degree one in the conductivities, and to first order in $\phi$, (printed)/(corrected) $=\alpha+O(\phi\,h/a)$.
+\end{observation}
+The form with $p=3$ appears in \citet{Doroodchi2009}, which restates the model of \citet{Leong2006}, and in \citet{Dawar2024,Srilatha2023,Wohld2022}.
+
+\begin{observation}[Zero layer thickness]\label{obs:h0}
+At $h=0$ the corrected formula has dilute coefficient $3g(r-1)/(r+2g)$. This equals Maxwell's $3(r-1)/(r+2)$ only if $g=1$; the ratio $g(r+2)/(r+2g)$ is $2.24$ for $g=3$, $r=9.79$.
+\end{observation}
+\citet{Doroodchi2009} regard this behaviour as evidence of a flawed derivation and re-derive the coated-sphere model of \citet{YuChoi2003}; \citet{Murshed2010} defend the original derivation. We use both closures and do not adjudicate the dispute. The coated-sphere closure loses all layer influence when $h=0$ or $g=1$.
+
+\begin{observation}[Cylindrical closure]\label{obs:cyl}
+The cylindrical closure of \citet[Eq.~(2)]{Sandeep2026} reduces at $h=0$, $g=1$ to $(r+1+\phi(r-1))/(r+1-\phi(r-1))$, the two-dimensional (Rayleigh) result for parallel cylinders with heat flow normal to their axes. At $h=0$ its dilute coefficient is $2g(r-1)/(r+g)$.
+\end{observation}
+
+\paragraph{Orientation at dilute order.} Write $\knf/k_f=1+C_\phi\phi+O(\phi^2)$. For uncoated long cylinders let $t=\langle\cos^2\theta\rangle$ be the mean squared cosine between the cylinder axis and the heat-flow direction. Then
+\begin{equation}
+C_\phi(t)=t(r-1)+(1-t)\frac{2(r-1)}{r+1},\qquad C_\phi(t)<C_{\mathrm{sph}}=\frac{3(r-1)}{r+2}\iff t<\frac{1}{r+2}\quad(r>1).\label{eq:orient}
+\end{equation}
+Heat flow normal to aligned axes ($t=0$) always ranks below the sphere, and an isotropic distribution ($t=1/3$) always ranks above it, consistent with the classical isotropic result \citep{KangMilton2008}. For $r=9.79$ the threshold is $t=0.085$: only nearly transverse alignment places cylinders below spheres. With coatings at fixed core fraction no universal statement holds; for example $r=g=2$, $h/a=0.5$ give coated-sphere $C_\phi=2.53$ versus coated random-cylinder $C_\phi=1.75$. Table~\ref{tab:closures} and Figures~\ref{fig:closures}--\ref{fig:maps} give the Fe$_3$O$_4$ parameter study: over $0\le h/a\le0.5$, $1\le g\le12$, the aligned pairings favour spheres (Murshed pairing: except a sliver $h/a\lesssim0.03$ with $g>r$), and the coated random pairing favours cylinders. The sphere advantage reported by \citet{Sandeep2026} is therefore consistent with its aligned-cylinder closure, without implying that orientation is its only cause.
+
+\begin{table}[t]\centering\small
+\caption{Closures compared (Fe$_3$O$_4$--water, $r=9.79$, $h/a=0.1$, $g=3$): assumption, dilute coefficient $C_\phi$ and $\knf/k_f$ at $\phi=0.05$.}\label{tab:closures}
+\begin{tabular}{llcc}\toprule
+Closure & Geometry / assumption & $C_\phi$ & $\knf/k_f$\\\midrule
+Murshed sphere, printed ($p=2$) & layered sphere; fails $\phi\to0$ & --- & 1.345\\
+Murshed sphere, corrected & layered sphere; see Obs.~\ref{obs:h0} & 5.43 & 1.279\\
+Coated sphere (Yu--Choi) & layered sphere, single inclusion & 2.70 & 1.142\\
+Maxwell ($=$ HC, $n=3$) & sphere, no layer & 2.24 & 1.116\\\midrule
+Murshed cylinder & layered, aligned, heat flow $\perp$ axes & 4.34 & 1.224\\
+Coated cylinder, aligned & layered, aligned, heat flow $\perp$ axes & 1.86 & 1.098\\
+Rayleigh 2-D & aligned, $\perp$ axes, no layer & 1.63 & 1.085\\
+Hamilton--Crosser $n=6$ & empirical shape factor & 3.57 & 1.184\\
+Random long cylinders \citep{Nan1997} & isotropic orientation, no layer & 4.02 & 1.206\\
+Coated cylinder, random & layered, isotropic orientation & 4.31 & 1.222\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig1_closures.pdf}
+\caption{Effective conductivity of the closures in Table~\ref{tab:closures}.}\label{fig:closures}
+\alttext{Line plots of effective conductivity ratio against volume fraction up to 0.05 for the spherical and cylindrical closures listed in Table 2; the printed spherical closure is offset upward at zero volume fraction.}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig2_ranking_maps.pdf}
+\caption{Sign of $\knf^{\mathrm{sph}}-\knf^{\mathrm{cyl}}$ at $\phi=0.03$ (Fe$_3$O$_4$--water) over layer thickness and layer conductivity, for this material only. Each panel has its own colour scale; $\star$ marks $k_l=3k_f$, $h/a=0.1$.}\label{fig:maps}
+\alttext{Colour maps over layer thickness ratio (horizontal) and layer-to-fluid conductivity ratio (vertical) showing where spheres or cylinders have the higher effective conductivity, one panel per closure pairing, with a star at the parameters of the motivating study.}
+\end{figure}
+
+\subsection{Consequences for shape rankings}\label{sec:shape}
+
+Table~\ref{tab:pairs} and Figure~\ref{fig:prop} show that conductivity differences of $3$--$10\%$ between shapes give Nusselt differences of $0.3$--$1.9\%$; the effective exponent $\ln(\Nu^s/\Nu^c)/\ln(k^s/k^c)$ is about $0.19$ in W1 and $0.12$ in W2. By Corollary~\ref{cor:finite}, with $\mathrm{Ra}\ge0$ and the conductivity differences of Table~\ref{tab:closures} ($\le10\%$), no closure can produce Nusselt gaps of $17\%$, the size reported by \citet{Sandeep2026}, in a source-free problem at fixed flow. Larger gaps therefore require sources, thermal--flow coupling, or a different computational problem.
+
+\begin{table}[t]\centering\small
+\caption{Sphere--cylinder differences without volumetric sources ($\Pran=6.2$, $\mathrm{Ra}=0.5$, $\phi=0.05$, $h/a=0.1$, $g=3$), by quadrature.}\label{tab:pairs}
+\begin{tabular}{lrrr}\toprule
+Pairing (sphere vs cylinder) & $\Delta k/k$ (\%) & W1 $\Delta\Nu/\Nu$ (\%) & W2 $\Delta\Nu/\Nu$ (\%)\\\midrule
+Murshed (corrected) vs Murshed 2-D & $+4.48$ & $+0.86$ & $+0.52$\\
+Murshed (printed) vs Murshed 2-D & $+9.86$ & $+1.88$ & $+1.13$\\
+Coated sphere vs coated aligned cylinder & $+4.00$ & $+0.74$ & $+0.45$\\
+Maxwell vs Rayleigh 2-D & $+2.88$ & $+0.53$ & $+0.32$\\
+Hamilton--Crosser $n=3$ vs $n=6$ & $-5.71$ & $-1.11$ & $-0.67$\\
+Maxwell vs random cylinders & $-7.48$ & $-1.47$ & $-0.89$\\
+Coated sphere vs coated random cylinders & $-6.62$ & $-1.30$ & $-0.79$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig3_sourcefree_propagation.pdf}
+\caption{(a)~Relative Nusselt versus relative conductivity differences without sources (filled: aligned-cylinder pairings; open: Hamilton--Crosser and random-cylinder pairings). The dotted line is the bound of Corollary~\ref{cor:finite} for $A_6^c=1.12$. (b)~Elasticity versus $\Pran$ with the bound of Proposition~\ref{prop:bound}.}\label{fig:prop}
+\alttext{Panel a: scatter of relative Nusselt-number difference against relative conductivity difference for the closure pairings, all lying well below the dotted bound. Panel b: conductivity elasticity of the Nusselt number against Prandtl number for both reference flows, below the bound curve.}
+\end{figure}
+
+\section{Temperature-proportional heat sources}\label{sec:sources}
+
+With $\mathrm{Br}=A=0$ and $B>0$, the energy equation \eqref{eq:energy} becomes, in the flat limit and at finite curvature respectively,
+\begin{equation}
+H''+\varepsilon FH'+qH=0,\qquad\qquad H''+\frac{1+\varepsilon\kappa F}{R}\,H'+qH=0,\label{eq:Bsource}
+\end{equation}
+with $H(0)=1$ and the stated condition $H(\infty)=0$. For the flat equation we use the following hypothesis on the drift:
+\begin{quote}
+\textbf{(D)} $F$ is continuous on $[0,\infty)$ and differentiable on $(0,\infty)$, $F'(\xi)\to1$, and $F=\xi+\delta+r(\xi)$ with $\delta\in\mathbb{R}$ and $r(\xi)=O(\xi^{-1})$ as $\xi\to\infty$.
+\end{quote}
+Exponential approach $|r|+|r'|\le Ke^{-c\xi}$, satisfied by the W1 flow, implies~(D) and $r\in L^1$. We write $x=\xi+\delta$, $\Phi(\xi)=\int_0^\xi F$ and $\rho=e^{\varepsilon\Phi}$.
+
+\subsection{Mode structure and non-uniqueness}
+
+\begin{proposition}[Mode structure]\label{prop:nonunique}
+Let $q>0$.
+\begin{enumerate}
+\item[(a)] (Flat stagnation flow.) Assume (D). For every solution of the flat equation~\eqref{eq:Bsource} the slow amplitude $\ell(H)=\lim_{\xi\to\infty}x^{\mu}H$ exists, and $x^{\mu+1}H'\to-\mu\,\ell(H)$. There is a slow solution $H_s$ with $\ell(H_s)=1$, and the solutions with $\ell(H)=0$ form a line spanned by a fast solution $H_f$ with
+\[H_f=x^{\mu-1}e^{-\varepsilon\Phi}\bigl(1+o(1)\bigr),\qquad H_f'=-\varepsilon xH_f\bigl(1+o(1)\bigr).\]
+If $r\in L^1$, then $H_f\propto x^{\mu-1}e^{-\varepsilon x^2/2}(1+o(1))$. These statements hold for every real $\mu=q/\varepsilon$. For $F=\xi$ a basis is $E=M(\tfrac{\mu}{2},\tfrac12,-X)$, $O=\xi M(\tfrac{\mu+1}{2},\tfrac32,-X)$, $X=\varepsilon\xi^2/2$, with Kummer's function $M$; their slow components vanish for $\mu\in\{1,3,5,\dots\}$ (for $E$) and $\mu\in\{2,4,\dots\}$ (for $O$).
+\item[(b)] (Curved stretching sheet.) Let $F\in C^2[0,\infty)$ with $F(0)\ge0$, $F'\ge0$, $F\to F_\infty$ and $F''\in L^1$, and let $\Psi(\xi)=\frac12\int_0^\xi(1+\varepsilon\kappa F)/R$. Every nontrivial solution satisfies $c_1e^{-\Psi}\le\bigl(H^2+H'^2/q\bigr)^{1/2}\le c_2e^{-\Psi}$ for $\xi\ge\xi_0$, with constants $0<c_1\le c_2$; and $e^{-\Psi}\le(\kappa/R)^{a_0/2}$, $a_0=1+\varepsilon\kappa F(0)$. If moreover $F_\infty-F=O(R^{-\gamma})$, $\gamma>0$, then $e^{-\Psi}\asymp R^{-a_\infty/2}$ with $a_\infty=1+\varepsilon\kappa F_\infty$.
+\item[(c)] (Curved stagnation flow.) Let $F\in C^1$ with $F/\xi\to1$, $F'\to1$. For every $\eta>0$ every solution satisfies $|H|+|H'|=O\bigl(e^{-(\sigma-\eta)\xi}\bigr)$, where $\sigma=\tfrac12\varepsilon\kappa-\mathrm{Re}\sqrt{\varepsilon^2\kappa^2/4-q}>0$.
+\end{enumerate}
+In case (a) every solution tends to zero as soon as $F/\xi\to1$ and $F'\to1$, and in cases (b) and (c) every solution tends to zero. Hence $H(\infty)=0$ imposes nothing: the solutions with $H(0)=1$ form a one-parameter family on which $\Nu=-DH'(0)$ takes every real value.
+\end{proposition}
+The proofs are in Appendix~\ref{app:proofs}. Solutions with arbitrary $H'(0)$ exist on $[0,\infty)$ by global existence for linear equations with continuous coefficients, which gives the last statement. Part (c) is conditional on the existence of such a flow, which is open for $M>0$ (Proposition~\ref{prop:pressure}). For a constant drift the same conclusion is the result of \citet{MagyariChamkha2010}; the content of Proposition~\ref{prop:nonunique} is the extension to the variable drifts of the two reference flows. The W2 flow satisfies the hypotheses of (b): computed $F'>0$ and $F''<0$, with $F'$ decaying like $e^{-1.19\xi}$. The leading form of $H_f$ contains the shift $\delta$ in the exponent; the factor $e^{-\varepsilon\delta\xi}$ that distinguishes it from $\xi^{\mu-1}e^{-\varepsilon\xi^2/2}$ is not asymptotically constant.
+
+Figure~\ref{fig:exact}(a) shows three members of the family for $F=\xi$, all with $H(0)=1$, $H(\infty)=0$; two are positive and monotone. Positivity and monotonicity therefore do not select a solution.
+
+\subsection{The selection condition and what truncation imposes}
+
+\begin{definition}\label{def:select}
+In case (a) of Proposition~\ref{prop:nonunique}, the \emph{selected problem} consists of the flat equation~\eqref{eq:Bsource}, $H(0)=1$, and the additional condition $H=o(x^{-\mu})$, i.e.\ zero amplitude of the slow mode.
+\end{definition}
+The condition is additional data: both modes tend to zero, so it is not implied by $H(\infty)=0$.
+
+\begin{proposition}[Selected problem]\label{prop:select}
+Assume (D).
+\begin{enumerate}
+\item The selected problem has a solution if and only if $H_f(0)\ne0$ (non-resonance); it is then unique, $\Hsel=H_f/H_f(0)$.
+\item If $H_f(0)\ne0$, then for all large $L$ the problem on $[0,L]$ with $H_L(0)=1$, $H_L(L)=0$ has exactly one solution, and $H_L\to\Hsel$ in $C^1[0,T]$ for every $T$; in particular $\Nu_L\to\Nu_{\mathrm{sel}}$. If $H_f(0)=0$, then $|H_L'(0)|\to\infty$.
+\item More generally, if $H_L(L)=\mathcal{C}\,x_L^{-\mu}$ with $x_L=L+\delta$ and fixed $\mathcal{C}$, then $H_L\to\Hsel+\mathcal{C}\,\bigl(H_s-H_s(0)\Hsel\bigr)$ in $C^1[0,T]$.
+\end{enumerate}
+For $F=\xi$ and $0\le\mu<1$ the truncation error is explicit: $H_L=\Hsel\,(1-I(\xi)/I(L))$ and $\Nu_L-\Nu_{\mathrm{sel}}=D/I(L)$, where $I(L)=\int_0^L e^{-\varepsilon s^2/2}\Hsel(s)^{-2}ds\ge\int_0^Le^{\varepsilon s^2/2}ds$.
+\end{proposition}
+\begin{proof}
+Write $H_L=\alpha_LH_s+\beta_LH_f$. The boundary conditions give $\alpha_LH_s(0)+\beta_LH_f(0)=1$ and $\alpha_L(1+o(1))+\beta_LH_f(L)x_L^{\mu}=\mathcal{C}$, where $H_f(L)x_L^\mu\to0$ faster than exponentially. If $H_f(0)\ne0$, the determinant of this system is nonzero for large $L$, and $\alpha_L\to\mathcal{C}$, $\beta_L\to(1-\mathcal{C}H_s(0))/H_f(0)$, which gives items~2 ($\mathcal{C}=0$) and~3; convergence of derivatives follows from the same coefficients. If $H_f(0)=0$, then $H_s(0)\ne0$, $\alpha_L=1/H_s(0)$, and the second condition with $\mathcal{C}=0$ forces $|\beta_L|\to\infty$; since $H_f'(0)\ne0$, $|H_L'(0)|\to\infty$. Item~1 follows since $H=o(x^{-\mu})$ is equivalent to $H\in\mathrm{span}\{H_f\}$. For $F=\xi$, $\Hsel>0$ and the Wronskian of $\Hsel$ and $\Hsel I$ is $e^{-\varepsilon\xi^2/2}$, which gives the formula for $H_L$; $\Nu_L-\Nu_{\mathrm{sel}}=D\,I'(0)/I(L)$ with $I'(0)=1$, and $\Hsel\le e^{-\varepsilon\xi^2/2}$ for $0\le\mu<1$ (from the integral representation in the proof of Proposition~\ref{prop:exact}) gives the lower bound for $I$.
+\end{proof}
+
+Item~3 makes the role of the selection explicit. Every choice of $\mathcal{C}$ gives outer data that tend to the ambient temperature, yet the limits differ. For $F=\xi$, $\mu=0.69$, $\varepsilon=20/33$, $D=1.65$, the choice $\mathcal{C}=0$ gives $\Nu=0.41579$ at every $L\ge12$ (the error $D/I(L)$ is $1.1\times10^{-2}$ at $L=4$ and $7\times10^{-9}$ at $L=8$), whereas $\mathcal{C}=0.2$ gives $\Nu=0.22936$, $0.22907$ and $0.22905$ at $L=24$, $96$ and $192$, approaching the exact limit $0.229047$. Finite-domain computations with $H(L)=0$ therefore solve the selected problem; agreement between domain lengths confirms convergence to it, not uniqueness of the original problem.
+
+\begin{remark}[Curved geometries]\label{rem:curved}
+In case (c), if in addition $(1+\varepsilon\kappa F)/R-\varepsilon\kappa$ and its derivative are integrable, Levinson's theorem \citep{Eastham1989} gives two modes $e^{\lambda_\pm\xi}(1+o(1))$, $\lambda_\pm=-\varepsilon\kappa/2\pm\sqrt{\varepsilon^2\kappa^2/4-q}$. For $q<\varepsilon^2\kappa^2/4$ the rates differ and the analogue of Proposition~\ref{prop:select} holds. At $q=\varepsilon^2\kappa^2/4$ the leading behaviours differ only by a polynomial factor, so any selection by dominance converges only algebraically in $L$. For $q>\varepsilon^2\kappa^2/4$ both modes oscillate with the same envelope, as do both modes in case (b) (envelope $e^{-\Psi}$); then no selection based on decay exists, and ordinary truncations depend on the phase at $L$ and have poles as $L$ varies.
+\end{remark}
+
+\subsection{Interpretation: start-up from an unheated state}
+
+Consider, for the flat equation with the flow held fixed, the start-up problem
+\begin{equation}
+H_t=H''+\varepsilon FH'+qH\quad(t>0,\ \xi>0),\qquad H(t,0)=1\quad(t>0),\qquad H(0,\cdot)=0.\label{eq:startup}
+\end{equation}
+Physically, fluid at ambient temperature flows toward the wall, whose temperature is switched on at $t=0$. A solution cannot be continuous at the corner $(0,0)$, where the boundary and initial data disagree, so the initial condition is understood as a trace in the weighted space $\Lr=L^2((0,\infty),\rho\,d\xi)$:
+
+\begin{definition}[Start-up solution]\label{def:startup}
+Let $F$ be continuous on $[0,\infty)$. A \emph{solution of~\eqref{eq:startup}} is a function $H$ on $(0,\infty)\times[0,\infty)$ such that $H,H_t,H_\xi,H_{\xi\xi}$ are continuous there, the equation holds for $t>0$, $H(t,0)=1$ for $t>0$, $\sup_{0<t\le T}\|H(t,\cdot)\|_{\Lr}<\infty$ for every $T$, and $\|H(t,\cdot)\|_{L^2_\rho(0,L)}\to0$ as $t\to0^+$ for every $L>0$.
+\end{definition}
+
+\begin{lemma}[Uniqueness]\label{lem:unique}
+For every continuous $F$, problem~\eqref{eq:startup} has at most one solution.
+\end{lemma}
+\begin{proof}
+Let $G$ be the difference of two solutions. Then $\rho G_t=(\rho G_\xi)_\xi+q\rho G$, $G(t,0)=0$, and $G$ inherits the bound and the trace condition of Definition~\ref{def:startup}. For $L>0$ let $\varphi_L=1-(\xi/2L)^2$ and $E_L(t)=\int_0^{2L}\rho\varphi_L^2G^2d\xi$. Integration by parts, with no boundary terms because $G(t,0)=0$ and $\varphi_L(2L)=0$, gives
+\[E_L'=-2\int_0^{2L}\rho\varphi_L^2G_\xi^2-4\int_0^{2L}\rho\varphi_L\varphi_L'GG_\xi+2qE_L\le2qE_L+2\int_0^{2L}\rho\varphi_L'^2G^2\le2qE_L+\frac{2}{L^2}\int_0^{2L}\rho G^2,\]
+by Young's inequality and $|\varphi_L'|\le1/L$. With $\sup_{0<s\le t}\|G(s)\|_{\Lr}^2\le M_t$ and $E_L(0^+)=0$, this yields $E_L(t)\le e^{2|q|t}\,2M_tt/L^2$. Since $\varphi_L\ge3/4$ on $[0,L]$, $\int_0^{L_0}\rho G(t)^2\le\frac{16}{9}E_L(t)\to0$ as $L\to\infty$ for every fixed $L_0$. Hence $G=0$.
+\end{proof}
+No decay of $G_\xi$ is needed. A number $q$ is a \emph{Dirichlet eigenvalue} if $\varphi''+\varepsilon F\varphi'+q\varphi=0$ has a nontrivial solution with $\varphi(0)=0$ and $\varphi\in\Lr$.
+
+\begin{proposition}[Spectrum]\label{prop:spectrum}
+Assume (D). Then $q$ is a Dirichlet eigenvalue if and only if the fast solution for that $q$ vanishes at the wall, $H_f(0)=0$, and its eigenfunctions are the multiples of $H_f$. The eigenvalues form an infinite sequence $q_1<q_2<\cdots\to\infty$ with no finite accumulation point; each is simple, $q_1>0$, the eigenfunction $\varphi_1$ of $q_1$ is positive on $(0,\infty)$, and the number of zeros of the eigenfunctions increases strictly along the sequence.
+\end{proposition}
+\begin{proof}[Outline]
+By Proposition~\ref{prop:nonunique}(a), $\rho H_f^2\le Ce^{-\xi}$ for large $\xi$, while $\rho H^2$ is bounded below by a positive constant when $\ell(H)\ne0$; so the $\Lr$ solutions are exactly the multiples of $H_f$, which gives the first statement and simplicity. Let $y_\mu$ be the solution with $y(0)=0$, $y'(0)=1$, for $q=\varepsilon\mu$, and let $Z(\mu)$ be its number of zeros in $(0,\infty)$. The equation is $(\rho y')'+q\rho y=0$, so Sturm theory applies \citep[Ch.~XI]{Hartman2002}. Comparison with $\sin$ shows $Z(\mu)\ge1$ for large $\mu$; for $\mu\le0$ the equation is nonoscillatory; and comparison with $e^{-\xi}$ in the far field, where $\varepsilon F$ is large, bounds $Z$ on bounded sets of $\mu$. By the Sturm comparison theorem $Z$ is nondecreasing. Continuous dependence on $\mu$, together with bounds on the slow amplitude that are uniform for bounded $\mu$, shows that $Z$ is locally constant at every $\mu$ for which $y_\mu$ is not fast. Hence $\mu_k=\inf\{\mu:Z(\mu)\ge k\}$ is an eigenvalue for each $k\ge1$, the eigenvalues are exactly the $\mu_k$, and $\mu_k\to\infty$. For $k=1$ the infimum is attained by a solution that is nonnegative, hence positive because its zeros are simple; $\mu_1\ne0$ because $y_0$ is increasing. Strict increase of the zero counts between consecutive eigenvalues follows from Sturm comparison on bounded gaps and a Wronskian argument on the last, unbounded gap.
+\end{proof}
+
+The map $H\mapsto e^{\varepsilon\Phi/2}H$ is unitary from $\Lr$ to $L^2(0,\infty)$ and transforms $\partial_\xi^2+\varepsilon F\partial_\xi$ into $-T$, $T=-d^2/d\xi^2+V$, $V=\varepsilon^2F^2/4+\varepsilon F'/2$, with a Dirichlet condition at $\xi=0$. Under the stronger hypothesis $|r|+|r'|\le Ke^{-c\xi}$, $V\to\infty$ and the form domain of $T$ embeds compactly in $L^2$ (on $[0,X]$ by Rellich's theorem, and on $(X,\infty)$ because $\int_X^\infty w^2\le(\inf_{\xi>X}V)^{-1}\int_X^\infty Vw^2$), so $T$ is self-adjoint with compact resolvent, and its spectrum consists exactly of the eigenvalues of Proposition~\ref{prop:spectrum}. Proposition~\ref{prop:spectrum} itself needs neither $V$ nor the operator $T$. On $[0,L]$ we write $q_L$ for the principal Dirichlet eigenvalue and $\varphi_L>0$ for its eigenfunction with $\varphi_L'(0)=1$; then $q_L\ge q_1$ and $q_L\to q_1$ as $L\to\infty$. For the truncated start-up problem we replace $[0,\infty)$ by $[0,L]$ in Definition~\ref{def:startup} and add $H(t,L)=0$ for $t>0$; $H_L$ denotes the stationary truncated solution of Proposition~\ref{prop:select}, and $\langle f,g\rangle_\rho=\int\rho fg$.
+
+\begin{proposition}[Start-up selection]\label{prop:startup}
+Assume (D) and $q\ge0$.
+\begin{enumerate}
+\item If $q<q_1$, then for every $L>0$ every solution of the truncated start-up problem satisfies
+\[\|H(t)-H_L\|_{L^2_\rho(0,L)}\le e^{-(q_1-q)t}\,\|H_L\|_{L^2_\rho(0,L)}\qquad(t>0),\]
+with a rate independent of $L$, and $H_L\to\Hsel$ by Proposition~\ref{prop:select}. If $|r|+|r'|\le Ke^{-c\xi}$, the solution of~\eqref{eq:startup} on the half-line converges to $\Hsel$ in $\Lr$ and in $C^1$ on compact sets, at the rate $e^{-(q_1-q)t}$; in particular $\Nu(t)\to\Nu_{\mathrm{sel}}$.
+\item If $q<q_1$, then $\Hsel>0$ on $[0,\infty)$.
+\item If $q>q_1$ and $q$ is not an eigenvalue, then $\Hsel$ changes sign, and $\langle\Hsel,\varphi_1\rangle_\rho=\varphi_1'(0)/(q_1-q)\ne0$. On $[0,L]$, $\langle H(t)-H_L,\varphi_L\rangle_\rho=-e^{(q-q_L)t}\langle H_L,\varphi_L\rangle_\rho$ with $\langle H_L,\varphi_L\rangle_\rho=1/(q_L-q)\ne0$, so for large $L$ the deviation grows at least like $e^{(q-q_L)t}$, with $q_L\to q_1$. On the half-line, under the stronger hypothesis of item~1, $\|H(t)-\Hsel\|_\rho$ grows like $e^{(q-q_1)t}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Let $G=H-H_L$ on $[0,L]$. Then $G(t,0)=G(t,L)=0$ and $E(t)=\int_0^L\rho G^2$ satisfies $E'=-2\int_0^L\rho G_\xi^2+2qE$. Picone's identity with the positive solution $\varphi_1$ of $(\rho\varphi')'+q_1\rho\varphi=0$ gives $\int_0^L\rho G_\xi^2-q_1\int_0^L\rho G^2=\int_0^L\rho\varphi_1^2\bigl((G/\varphi_1)_\xi\bigr)^2\ge0$, so $E'\le-2(q_1-q)E$. The trace condition gives $E(0^+)=\|H_L\|^2_{L^2_\rho(0,L)}$, which yields the bound. On the half-line, $G=H-\Hsel$ solves $G_t=-TG+qG$ in the unitarily equivalent space, with $G(0)=-\Hsel\in\Lr$, so $\|G(t)\|_\rho\le e^{-(q_1-q)t}\|\Hsel\|_\rho$; parabolic smoothing gives the same rate in the graph norm of $T$ for $t\ge1$, hence in $C^1[0,X]$.
+
+(2), (3) For any stationary solution $H$ with parameter $q$,
+\[\frac{d}{d\xi}\Bigl[\rho\,(\varphi_1'H-\varphi_1H')\Bigr]=(q-q_1)\,\rho\,\varphi_1H.\]
+Boundary terms vanish at infinity for fast-decaying $H$. If $q<q_1$ and $\Hsel$ had a zero, take its largest zero $\xi^*\ge0$ with, say, $\Hsel>0$ on $(\xi^*,\infty)$. Integrating over $(\xi^*,\infty)$ gives $\rho\varphi_1\Hsel'(\xi^*)\ge0$ on the left and a negative right-hand side, a contradiction. If $q>q_1$ and $\Hsel>0$, integrating over $(0,\infty)$ gives $-\varphi_1'(0)<0$ on the left and a positive right-hand side, again a contradiction. Integrating over $(0,\infty)$ for general $q$ gives $\langle\Hsel,\varphi_1\rangle_\rho$. On $[0,L]$, two integrations by parts give $\frac{d}{dt}\langle G,\varphi_L\rangle_\rho=(q-q_L)\langle G,\varphi_L\rangle_\rho$, and the trace condition gives the initial value $-\langle H_L,\varphi_L\rangle_\rho$, which the same identity on $[0,L]$ evaluates. By Cauchy--Schwarz, $\|G(t)\|\ge e^{(q-q_L)t}|\langle H_L,\varphi_L\rangle_\rho|/\|\varphi_L\|$. On the half-line the component of $G$ along $\varphi_1$ grows like $e^{(q-q_1)t}$.
+\end{proof}
+
+For linear drift the start-up problem can be solved in closed form, which turns Proposition~\ref{prop:startup} into a quantitative statement on the half-line without spectral theory.
+
+\begin{theorem}[Explicit start-up solution]\label{thm:explicit}
+Let $F=\xi$, $\varepsilon>0$, $q=\varepsilon\mu$ with $\mu\ge0$, $\mu\notin\{2,4,6,\dots\}$, so that $q_1=2\varepsilon$ and $\Hsel$ exists. Problem~\eqref{eq:startup} has exactly one solution, namely
+\begin{equation}
+H(t,\xi)=\Hsel(\xi)+e^{qt}\,U(t,\xi),\qquad U(t,\xi)=-\int_0^\infty\bigl[K(\tau,x-y)-K(\tau,x+y)\bigr]\Hsel(y)\,dy,\label{eq:explicit}
+\end{equation}
+where $x=\xi e^{\varepsilon t}$, $\tau=(e^{2\varepsilon t}-1)/(2\varepsilon)$ and $K(\tau,z)=(4\pi\tau)^{-1/2}e^{-z^2/(4\tau)}$. There are constants $C,c>0$ such that, for $t\ge t_0=\ln2/(2\varepsilon)$ and all $\xi\ge0$:
+\begin{enumerate}
+\item $|H(t,\xi)-\Hsel(\xi)|\le C\xi e^{-(q_1-q)t}$ and $|\partial_\xi H(t,\xi)-\Hsel'(\xi)|\le Ce^{-(q_1-q)t}$; in particular $|\Nu(t)-\Nu_{\mathrm{sel}}|\le CDe^{-(q_1-q)t}$;
+\item $c\,e^{-2(q_1-q)t}\le\|H(t)-\Hsel\|^2_{\Lr}\le C\,e^{-2(q_1-q)t}$;
+\item $e^{(q_1-q)t}\bigl(H(t,\xi)-\Hsel(\xi)\bigr)\to\kappa_\mu\,\xi e^{-\varepsilon\xi^2/2}$ for every $\xi\ge0$, where
+\[\kappa_\mu=-\frac{(2\varepsilon)^{3/2}}{(4\pi)^{1/2}\,\varepsilon(2-\mu)}\ne0.\]
+\end{enumerate}
+Hence the rate $e^{-(q_1-q)t}$ is sharp, the deviation approaches the ground state $\varphi_1=\xi e^{-\varepsilon\xi^2/2}$, and for $q>q_1$ it grows like $e^{(q-q_1)t}$ at every $\xi>0$, not only in norm.
+\end{theorem}
+\begin{proof}
+\emph{Reduction to the heat equation.} If $V(t,\xi)=W(\tau,x)$ with $x=\xi e^{\varepsilon t}$ and $\tau=(e^{2\varepsilon t}-1)/(2\varepsilon)$, then $V_t=e^{2\varepsilon t}W_\tau+\varepsilon xW_x$ and $V_{\xi\xi}+\varepsilon\xi V_\xi=e^{2\varepsilon t}W_{xx}+\varepsilon xW_x$, so $V_t=V_{\xi\xi}+\varepsilon\xi V_\xi$ if and only if $W_\tau=W_{xx}$. The function $e^{-qt}(H-\Hsel)$ must therefore be a half-line heat solution with zero Dirichlet data and initial value $-\Hsel$, and the method of images gives~\eqref{eq:explicit}. Since $\Hsel$ is continuous, bounded and $|\Hsel(y)|\le C_ae^{-ay^2}$ for every $a<\varepsilon/2$, \eqref{eq:explicit} is a classical solution for $t>0$ with $H(t,0)=1$ and $\|H(t)\|_{L^2_\rho(0,L)}\to0$ as $t\to0^+$; the Gaussian bound below gives $\sup_{t\le T}\|H(t)\|_\rho<\infty$. Uniqueness is Lemma~\ref{lem:unique}.
+
+\emph{Kernel bounds.} Write $D_\tau(x,y)=K(\tau,x-y)-K(\tau,x+y)=K(\tau,x-y)(1-e^{-xy/\tau})$. Then $0\le D_\tau\le(4\pi\tau)^{-1/2}(xy/\tau)e^{-(x-y)^2/(4\tau)}$, and, by the mean-value theorem and $\sup_z|\partial_z^2K|=(4\pi\tau)^{-1/2}/(2\tau)$, $|\partial_xD_\tau|\le(4\pi\tau)^{-1/2}y/\tau$.
+
+\emph{Item 1.} For $t\ge t_0$, $e^{2\varepsilon t}-1\ge\frac12e^{2\varepsilon t}$, so $\tau^{-3/2}\le4(2\varepsilon)^{3/2}e^{-3\varepsilon t}$ and $x\tau^{-3/2}\le C\xi e^{-2\varepsilon t}$. With $m_1=\int_0^\infty y|\Hsel(y)|dy<\infty$, $|U|\le(4\pi)^{-1/2}x\tau^{-3/2}m_1\le C\xi e^{-2\varepsilon t}$, and $|\partial_\xi U|=e^{\varepsilon t}|\partial_xW|\le Ce^{-2\varepsilon t}$. Multiplying by $e^{qt}$ and using $q_1=2\varepsilon$ gives item~1.
+
+\emph{Item 3.} As $t\to\infty$ with $\xi$ fixed, $x^2/(4\tau)\to\varepsilon\xi^2/2$, $y^2/(4\tau)\to0$, and $e^{2\varepsilon t}D_\tau(x,y)\to(4\pi)^{-1/2}(2\varepsilon)^{3/2}\xi y\,e^{-\varepsilon\xi^2/2}$. The kernel bound gives the dominating function $Cy|\Hsel(y)|$, so dominated convergence yields $e^{2\varepsilon t}U\to-(4\pi)^{-1/2}(2\varepsilon)^{3/2}\xi e^{-\varepsilon\xi^2/2}\int_0^\infty y\Hsel(y)\,dy$. Multiplying $\Hsel''+\varepsilon y\Hsel'+\varepsilon\mu\Hsel=0$ by $y$ and integrating, with $\Hsel(0)=1$ and fast decay, gives $1-2\varepsilon m+\varepsilon\mu m=0$, i.e.\ $\int_0^\infty y\Hsel=1/(\varepsilon(2-\mu))$.
+
+\emph{Item 2.} Completing the square, $(x-y)^2/(4\tau)+ay^2\ge ax^2/(1+4a\tau)$ for $a>0$. With $a<\varepsilon/2$ and $x^2=\xi^2e^{2\varepsilon t}$, the exponent $ax^2/(1+4a\tau)$ is at least $a\xi^2$ for all $t>0$ and increases to $\varepsilon\xi^2/2$. Taking $a\in(\varepsilon/4,\varepsilon/2)$ and absorbing the factor $y$ into $C_a$, $|U(t,\xi)|\le C\xi e^{-2\varepsilon t}e^{-a\xi^2}$ for $t\ge t_0$, and $\int_0^\infty e^{\varepsilon\xi^2/2}\xi^2e^{-2a\xi^2}d\xi<\infty$ gives the upper bound. The lower bound follows from item~3 and Fatou's lemma for large $t$, and on $[t_0,T]$ from continuity and $H(t)\ne\Hsel$, which holds since otherwise uniqueness would give $H=\Hsel$ for all later times, contradicting item~3.
+\end{proof}
+
+\begin{remark}[Probabilistic representation]\label{rem:prob}
+For $F=\xi$ the bounded solution of~\eqref{eq:startup} has the representation $H=\mathbb{E}_\xi[e^{q\tau_0}\mathbf 1_{\tau_0\le t}]$, with $\tau_0$ the hitting time of $0$ for the diffusion with generator $\partial_\xi^2+\varepsilon\xi\partial_\xi$; its Laplace transform is a ratio of Hermite functions \citep{AliliPatiePedersen2005}. Since $0\le H\le e^{qt}\,\mathbb{P}_\xi(\tau_0<\infty)=e^{qt}\operatorname{erfc}(\sqrt{\varepsilon/2}\,\xi)$, this solution belongs to the class of Definition~\ref{def:startup} and, by Lemma~\ref{lem:unique}, coincides with~\eqref{eq:explicit}.
+\end{remark}
+
+The selected problem is thus the long-time limit of a specified thermal preparation: an initially unheated fluid with the flow held fixed and $q<q_1$. It is not the limit of every preparation that tends to ambient. An initial temperature containing a slow component, such as another member of the stationary family, lies outside $\Lr$ and is not covered.
+
+\begin{remark}[Constant drift]\label{rem:constant}
+For a constant drift, $H''+bH'+qH=0$ with $b>0$, the same transformation gives $T=-d^2/d\xi^2+b^2/4$, whose spectrum $[b^2/4,\infty)$ is continuous. For $q<b^2/4$ the cold start-up converges exponentially to the fast mode; the start-up solution is again explicit, by the substitution $H=e^{-b\xi/2}e^{(q-b^2/4)t}W$ with $W_t=W_{\xi\xi}$. For $q>b^2/4$ the spectrum of the evolution operator reaches $q-b^2/4>0$ and no stationary solution is exponentially stable. The threshold $b^2/4$ is the repeated-root threshold of \citet{MagyariChamkha2010}: below it the suppression of the slow mode, introduced there as an ad hoc choice, coincides with the start-up limit.
+\end{remark}
+
+Numerically (Section~\ref{sec:numerics}), for $F=\xi$, $\varepsilon=0.6$, start-up solutions at $\xi=1$ converge to the selected values for $\mu=0.4$, $0.69$ and $1.5$, and grow for $\mu=2.1>2$; at $t=2$ and $t=10$ they agree with~\eqref{eq:explicit} to a relative $3\times10^{-6}$. In W1 ($\lambda=3$, $\Pran=1$), $\Nu(t)$ converges to the selected values $1.44674$, $1.25170$ and $0.85550$ for $B=0.36$, $0.6$ and $1.0$; it diverges for $B=3>B_c=2.42$.
+
+\begin{remark}[Curved stretching sheet]\label{rem:W2}
+For W2 the transformation $H=e^{-\Psi}w$ gives $-w''+V_2w=qw$ with $V_2\to0$. The essential spectrum of $-d^2/d\xi^2+V_2$ is then $[0,\infty)$, so the evolution operator has spectrum reaching $q>0$ and no stationary solution is exponentially stable in the corresponding weighted space. A cold start-up computation ($\phi=0.03$, $\Pran=6.2$, $L=600$, with the wall-localized sources $\mathrm{Br}=0.1$, $A=0.01$ retained) shows far-field growth at rates $0.16$ and $0.45$ for $q=0.146$ and $0.437$. For $B=0.6$ the wall flux changes sign at $t\approx90$; for $B=0.2$ it stays close to its initial plateau up to $t=200$. The plateau value varies by about $0.01$ between spatial resolutions. These values illustrate the prescribed-flow transient and are not a quantitative prediction. We exclude W2 with $B>0$ from shape comparisons.
+\end{remark}
+
+\subsection{Exact selected solution}
+
+\begin{proposition}[Exact selected solution, $\lambda=1$]\label{prop:exact}
+In W1 with $\lambda=1$, $F=\xi+S$. Let $\nu=\mu-1$, $x_S=\sqrt{\varepsilon/2}\,S$ and let $H_\nu$ be the Hermite function of order $\nu$.
+\begin{enumerate}
+\item For every $\mu\ge0$ and $S\in\mathbb{R}$, the selected problem has a solution if and only if $H_\nu(x_S)\ne0$. It is then unique,
+\[\Hsel=e^{-\varepsilon[(\xi+S)^2-S^2]/2}\,\frac{H_\nu\bigl(\sqrt{\varepsilon/2}\,(\xi+S)\bigr)}{H_\nu(x_S)},\]
+and
+\begin{equation}
+\Nu_*=D\Bigl[\varepsilon S-\sqrt{2\varepsilon}\,\nu\,\frac{H_{\nu-1}(x_S)}{H_\nu(x_S)}\Bigr];\qquad
+S=0:\ \Nu_*=\sqrt{2A_5\Pran\,D}\,\frac{\Gamma(1-\mu/2)}{\Gamma\bigl((1-\mu)/2\bigr)}\ \ (\mu\notin2\mathbb{N}).\label{eq:exact}
+\end{equation}
+For $S=0$ the selected problem is solvable exactly when $\mu\notin\{2,4,6,\dots\}$, and $\Nu_*=0$ at every odd $\mu$, where the even Kummer solution $E$ is itself the fast solution.
+\item For $S\ge0$ and $0\le\mu<2$, $\Hsel>0$. For $S=0$: $q_k=2k\varepsilon$, so $\mu_c=2$ is the first critical value; for $0\le\mu<2$, $\Hsel$ is the start-up limit, with the rate and profile of Theorem~\ref{thm:explicit}. Moreover $\Nu_*>0$ for $0\le\mu<1$, $\Nu_*=0$ at $\mu=1$, and $\Nu_*<0$ for $1<\mu<2$, where the interior is hotter than the wall. For $\mu>2$, $\mu\notin2\mathbb{N}$, $\Hsel$ changes sign and is not the start-up limit, although $\Nu_*$ may be positive: at $\mu=5/2$, $\varepsilon=D=1$,
+\[\Nu_*=\frac{6\pi}{\Gamma(1/4)^2}\in(1.4338,\,1.4342).\]
+\item For $S=0$, $0\le\mu<1$, and at fixed $B$ (and fixed $A_1,A_2,A_5,\Pran,\mathrm{Ra}$, so $\mu\propto A_6$):
+\[\frac{\partial\ln\Nu_*}{\partial\ln A_6}=\frac{A_6}{2D}-\frac{g(\mu)}{2},\qquad g(\mu)=\mu\Bigl[\psi\bigl(1-\tfrac{\mu}{2}\bigr)-\psi\bigl(\tfrac{1-\mu}{2}\bigr)\Bigr].\]
+Since $g$ increases strictly from $0$ to $\infty$ on $[0,1)$, for every $A_6/D>0$ a higher conductivity lowers $\Nu_*$ if and only if $\mu>\mu_*(A_6/D)$, the unique root of $g(\mu)=A_6/D$. For $A_6/D=1$, $0.7$ and $0.5$, $\mu_*$ lies in $(0.39665,0.39675)$, $(0.31975,0.31985)$ and $(0.25455,0.25465)$ ($\mu_*=0.3967$, $0.3198$, $0.2546$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) With $H=e^{-\varepsilon x^2/2}y(z)$, $x=\xi+S$, $z=\sqrt{\varepsilon/2}\,x$, the equation becomes Hermite's equation $y''-2zy'+2\nu y=0$. Its solution of at most polynomial growth as $z\to\infty$ is $H_\nu$, so $e^{-\varepsilon x^2/2}H_\nu$ is the fast mode. For $\nu<0$, $H_\nu(z)=\Gamma(-\nu)^{-1}\int_0^\infty s^{-\nu-1}e^{-s^2-2sz}ds$; the recurrence $H_{\nu+1}=2zH_\nu-2\nu H_{\nu-1}$ extends this to every real $\nu$, and equivalently $e^{-\varepsilon x^2/4}D_\nu(\sqrt\varepsilon x)$ is the fast mode, with $D_\nu$ the parabolic-cylinder function \citep{DLMF}. Then $H_\nu'=2\nu H_{\nu-1}$ gives~\eqref{eq:exact}, and $H_\nu(0)=2^\nu\sqrt\pi/\Gamma((1-\nu)/2)$ gives the Gamma form. This vanishes exactly for $\nu\in\{1,3,5,\dots\}$, i.e.\ $\mu\in\{2,4,6,\dots\}$, while $\Nu_*$ vanishes when $1/\Gamma((1-\mu)/2)=0$, i.e.\ at odd $\mu$.
+
+(2) For $0\le\mu<1$ ($\nu<0$) the integral representation is positive for $z\ge0$. For $1\le\mu<2$, $H_\nu=2(zK_{-\nu}+K_{1-\nu})/\Gamma(1-\nu)$ with $K_s(z)=\int_0^\infty s'^{\,s}e^{-s'^2-2s'z}ds'>0$, again positive for $z\ge0$; since $z\ge x_S\ge0$ when $S\ge0$, $\Hsel>0$. For $S=0$, $H_\nu(0)=0$ exactly for $\nu=1,3,5,\dots$, so $q_k=2k\varepsilon$ and $\varphi_1=\xi e^{-\varepsilon\xi^2/2}$; Proposition~\ref{prop:startup} and Theorem~\ref{thm:explicit} give the start-up property and the sign change. The sign of $\Nu_*$ follows from $\Gamma(1-\mu/2)>0$ and the sign of $1/\Gamma((1-\mu)/2)$ on $[0,2)$. At $\mu=5/2$, $\Gamma(-1/4)/\Gamma(-3/4)=3\Gamma(3/4)/\Gamma(1/4)$ and $\Gamma(3/4)\Gamma(1/4)=\pi\sqrt2$ give $6\pi/\Gamma(1/4)^2$; the enclosure follows from log-convexity (Bohr--Mollerup) bounds on $\Gamma(1/4)$.
+
+(3) Differentiate $\ln\Nu_*$ with $\mu\propto A_6$ and $D=A_6+\mathrm{Ra}$. For monotonicity of $g$, $\psi(1-\frac{\mu}{2})-\psi(\frac{1-\mu}{2})=\sum_{k\ge0}\frac{1/2}{(k+1-\mu/2)(k+(1-\mu)/2)}$ has positive terms increasing in $\mu$ on $[0,1)$, and it diverges as $\mu\to1$. The enclosures of $\mu_*$ follow from telescoping bounds on the tails of this series.
+\end{proof}
+At $\mu=0$ the elasticity is $A_6/(2D)$, consistent with Proposition~\ref{prop:bound} ($\langle u\rangle=1/2$ for $F=\xi$). The logarithmic elasticity is defined only on the positive-flux branch $0\le\mu<1$; for $1<\mu<2$ only the derivative of $\Nu_*$ is meaningful. For heat absorption, $\mu<0$, the slow solution grows like $x^{|\mu|}$, so $H(\infty)=0$ alone determines the solution; the argument of part~(1) applies verbatim, and the Gamma form of~\eqref{eq:exact} is positive for every $\mu<1$.
+
+\subsection{Which heating parameter is held fixed?}
+
+The reversal in Proposition~\ref{prop:exact}(3) is computed at fixed $B$. Because the source is modelled as proportional to $\knf$, holding $B$ fixed lets the volumetric heating coefficient change with the conductivity. At fixed $\phi$ the ratios $A_1,A_2$ do not depend on shape, so $C=A_1A_6B/A_2$ is proportional to the dimensional heating coefficient, and comparing shapes at a fixed volumetric heating law means fixing $C$. Then $\mu=C/(A_5\Pran)$ does not depend on $A_6$.
+
+\begin{corollary}[Fixed dimensional heating coefficient]\label{cor:fixedC}
+In the setting of Proposition~\ref{prop:exact}, at fixed $C$ (and fixed $A_1,A_2,A_5,\Pran,\mathrm{Ra}$),
+\[\frac{\partial\Nu_*}{\partial A_6}\Big|_{C}=(1-\mu)\sqrt{\frac{A_5\Pran}{2D}}\;Q_\mu(x_S),\qquad Q_\mu(x)=R_\mu(x)-xR_\mu'(x),\quad R_\mu=\frac{H_{\mu-2}}{H_{\mu-1}}.\]
+For $S=0$, $Q_\mu(0)=\Gamma(1-\mu/2)/\bigl(2\Gamma((3-\mu)/2)\bigr)>0$ for $\mu<2$, and $\partial\ln\Nu_*/\partial\ln A_6|_C=A_6/(2D)>0$ on $0\le\mu<1$: there is no reversal on the positive-flux branch. For every $S\ge0$, $\Nu_*=A_5\Pran\,S$ at $\mu=1$, independent of $A_6$.
+\end{corollary}
+\begin{proof}
+At fixed $C$, $\Nu_*=A_5\Pran\,S-\sqrt{2A_5\Pran D}\,\nu R_\mu(x_S)$ with $x_S=S\sqrt{A_5\Pran/(2D)}$; differentiate in $D$, using $dx_S/dD=-x_S/(2D)$. The value at $S=0$ follows from $H_\nu(0)$.
+\end{proof}
+For $S>0$ the sign of $Q_\mu$ is not proved. Evaluated numerically on a grid ($0<x\le3$, $-0.95\le\nu\le1.45$, step $0.05$), $Q_\mu$ is positive at all $2848$ points where the selected solution is positive (minimum $0.28$); the only non-positive values occur where the selected solution changes sign. On that evidence, at fixed $C$ the sign of $\partial\Nu_*/\partial A_6$ is that of $1-\mu$: for $S>0$ a reversal occurs, but only for $\mu>1$.
+
+Table~\ref{tab:thresholds} and Figure~\ref{fig:reversal} give the selected W1 problem at $\lambda=3$, $\phi=0.03$, $A_6=1.15$, $\mathrm{Ra}=0.5$. At fixed $B$ the reversal begins at $\mu\approx0.43$--$0.67$; at fixed $C$ it begins at $\mu\approx1.15$--$1.75$, at heating strengths about $2.6$ times larger, still below the critical $B_c$. Every threshold lies in the start-up-selected range. In both cases the reversal is a property of the selected problem under a stated parameterization. It is not a universal effect of increasing conductivity.
+
+\begin{table}[t]\centering\small
+\caption{Selected W1 problem ($\lambda=3$, $S=0.5$, $M=1$, $\phi=0.03$, $A_6=1.15$, $\mathrm{Ra}=0.5$): critical source $B_c$ ($q=q_1$) and the source strength at which $\partial\Nu/\partial A_6$ changes sign, at fixed $B$ and at fixed $C$ ($B$ given at the baseline $A_6$), with the corresponding $\mu$.}\label{tab:thresholds}
+\begin{tabular}{rrrrrr}\toprule
+$\Pran$ & $B_c$ & $B_{\mathrm{rev}}$ (fixed $B$) & $\mu$ & $B_{\mathrm{rev}}$ (fixed $C$) & $\mu$\\\midrule
+1 & 2.423 & 0.3595 & 0.434 & 0.9557 & 1.153\\
+1.5 & 3.956 & 0.5872 & 0.472 & 1.537 & 1.236\\
+2 & 5.652 & 0.8380 & 0.506 & 2.177 & 1.313\\
+3 & 9.462 & 1.393 & 0.560 & 3.599 & 1.447\\
+4 & 13.74 & 2.002 & 0.604 & 5.169 & 1.559\\
+6.2 & 24.51 & 3.468 & 0.675 & 8.987 & 1.749\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig4_internal_heating_exact.pdf}
+\caption{(a)~Non-uniqueness for $F=\xi$, $\mu=0.69$, $\varepsilon=20/33$, $D=1.65$: three solutions with $H(0)=1$, $H(\infty)=0$ and different Nusselt numbers; only $c=c_*$ has no slow component. (b)~Selected solution for $S=0$: $\Nu_*(\mu)/\Nu_*(0)$ (shaded: negative wall flux), and the conductivity elasticity on the positive-flux branch at fixed $B$ (two values of $A_6/D$; dots mark $\mu_*$) and at fixed $C$.}\label{fig:exact}
+\alttext{Panel a: three decaying temperature profiles starting from one at the wall, two positive and monotone, with different wall slopes. Panel b: normalized selected Nusselt number against the source parameter mu, positive below one and negative between one and two, with elasticity curves that cross zero at the marked thresholds for fixed B and stay positive for fixed C.}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig5_reversal_thresholds.pdf}
+\caption{Sign of $\partial\Nu/\partial\knf$ for the selected problem at fixed $B$ ($\phi=0.03$, $A_6=1.15$, $\mathrm{Ra}=0.5$): (a)~exact, Proposition~\ref{prop:exact}; (b)~W1 with $\lambda=3$. (c)~W1 thresholds versus $\Pran$ at fixed $B$ and at fixed $C$, with the critical source $B_c$.}\label{fig:reversal}
+\alttext{Panels a and b: maps over Prandtl number and source strength B showing the region where a higher conductivity lowers the Nusselt number. Panel c: reversal thresholds at fixed B and at fixed C, and the critical source, all increasing with Prandtl number, with the fixed-C threshold about 2.6 times the fixed-B one.}
+\end{figure}
+
+\section{The curved stagnation formulation and its far field}\label{sec:farfield}
+
+\begin{observation}[Pressure elimination]\label{obs:elim}
+Eliminating the pressure from \eqref{eq:radial}--\eqref{eq:tangential} gives $G'+G/R-2\kappa A_1F'^2/R^2=0$, i.e.
+\begin{multline}
+A_2\Bigl(F''''+\frac{2F'''}{R}-\frac{F''}{R^2}+\frac{F'}{R^3}\Bigr)-A_3M\Bigl(F''+\frac{F'-1}{R}\Bigr)\\
+-A_1\frac{\kappa}{R}\Bigl(F'F''-FF'''+\frac{F'^2-FF''}{R}+\frac{FF'}{R^2}\Bigr)+A_4\mathrm{Gr}\Bigl(H'+\frac{H}{R}\Bigr)=0,\label{eq:derived}
+\end{multline}
+which agrees with \citet{Sajid2010} and \citet{Dawar2024} for $A_i=1$, $M=\mathrm{Gr}=0$. The printed pressure-free equation of \citet[Eq.~(14)]{Sandeep2026} has $-FF'/R^2$ and the buoyancy term $A_4\mathrm{Gr}(H''+H'/R)$ instead: the printed left-hand side minus that of~\eqref{eq:derived} is exactly
+\[\frac{2A_1\kappa FF'}{R^3}+A_4\mathrm{Gr}\Bigl(H''+\frac{H'}{R}-H'-\frac{H}{R}\Bigr).\]
+For $\mathrm{Gr}=0$, a solution of the parent equations therefore satisfies the printed equation only where $A_1\kappa FF'=0$. The printed skin-friction expression carries $A_1$, whereas wall shear stress is proportional to $\mu_{\mathrm{nf}}$ ($A_2$).
+\end{observation}
+
+\begin{lemma}[Asymptotic comparison]\label{lem:asym}
+Let $c,h_0$ be continuous on $[\xi_0,\infty)$ with $c>0$, $\int^\infty c=\infty$, $h_0\ne0$, $h_0/c$ differentiable and $(h_0/c)'=o(h_0)$. If $y'+cy=h_0(1+o(1))$, then $y=(h_0/c)(1+o(1))$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal{E}=\int_{\xi_0}^\xi c$ and $N_0=e^{\mathcal{E}}h_0/c$. Then $N_0'=e^{\mathcal{E}}h_0(1+o(1))$ and $(\ln|N_0|)'=c(1+o(1))$, so $|N_0|\to\infty$. By l'H\^opital's rule, $\int_{\xi_0}^\xi e^{\mathcal{E}}h_0\sim N_0$. Splitting off the $o(1)$ part of the forcing beyond a large $X$ shows that its contribution is $o(N_0)$, and the homogeneous term $y(\xi_0)e^{-\mathcal{E}}$ is $o(h_0/c)$. Hence $y=e^{-\mathcal{E}}N_0(1+o(1))$.
+\end{proof}
+A proof without l'H\^opital's rule compares $W=e^{\mathcal{E}}y-N_0$ with $\eta N_0$: for every $\eta>0$ the functions $\eta N_0\pm W$ are eventually monotone, which gives $W=o(N_0)$.
+
+\begin{proposition}[Curved stagnation flow with a uniform free stream]\label{prop:pressure}
+Let $0<\kappa<\infty$, $A_i>0$, and let $(F,H,P)$ solve \eqref{eq:radial}--\eqref{eq:tangential} on $[0,\infty)$ with $F'\to1$.
+\begin{enumerate}
+\item[(a)] $P(\xi)=A_1\ln\xi\,(1+o(1))\to+\infty$.
+\item[(b)] If, in addition, $M=0$ and $\mathrm{Gr}\,\xi H=o(\ln\xi)$, no such solution exists.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $P'=A_1F'^2/R=(A_1/\xi)(1+o(1))$; integrate.
+
+(b) From~\eqref{eq:tangential}, $2\kappa P=RG$, and with $y=F''$,
+\[RG=A_2Ry'+(A_2+A_1\kappa F)y+\varrho,\qquad \varrho=-A_2F'/R-A_1\kappa(F'^2-FF'/R)+A_4\mathrm{Gr}RH=o(\ln\xi).\]
+Dividing by $A_2R$ gives $y'+cy=h$, with $c=(A_2+A_1\kappa F)/(A_2R)\to A_1\kappa/A_2$, $c'\to0$, and $h=h_0(1+o(1))$, $h_0=2\kappa A_1\ln\xi/(A_2\xi)$, for which $(h_0/c)'=o(h_0)$. Lemma~\ref{lem:asym} gives $F''\sim2\ln\xi/\xi$, so $F'\sim(\ln\xi)^2\to\infty$, contradicting $F'\to1$.
+\end{proof}
+
+\begin{remark}\label{rem:Mpos}
+For $M>0$ the term $-RA_3M(F'-1)$ can balance the growing pressure if $F'-1\sim-(2\kappa A_1/A_3M)\xi^{-1}\ln\xi$; existence then remains open. Part (a) shows that, within this similarity formulation, the outer flow $U_e=as$ over a curved wall is accompanied by an unbounded pressure. Matching to an outer flow with bounded pressure would require a different outer solution. Truncated solutions of~\eqref{eq:derived} with $F'(L)=1$, $F''(L)=0$ do not converge for $5\le L\le320$, whereas those of the printed equation do ($F''(0)\to-5.57$ for $M=0$ and $-6.02$ for $M=1$; Fig.~\ref{fig:trunc}a). These statements concern the formulation; which equation was solved by \citet{Sandeep2026} is not known.
+\end{remark}
+
+\begin{proposition}[Free-stream sources]\label{prop:energy}
+Let $F'\to1$, $F/\xi\to1$, $B\in\mathbb{R}$, and $S_\infty=A_3\mathrm{Br}M+(A_1A_6/A_2)A\ne0$. Then \eqref{eq:energy} has no solution with $H\to0$, at finite $\kappa$ or in the flat limit.
+\end{proposition}
+\begin{proof}
+If $H\to0$, then $H''+H'/R+\varepsilon(\kappa/R)FH'=-s(1+o(1))$ with $s=S_\infty/D\ne0$.
+\begin{itemize}
+\item Finite $\kappa$: $w=RH'$ satisfies $w'+\varepsilon\kappa(F/R)w=-sR(1+o(1))$. Lemma~\ref{lem:asym} with $c=\varepsilon\kappa F/R$, $h_0=-sR$ gives $w\sim-sR/(\varepsilon\kappa)$, so $H'\to-s/(\varepsilon\kappa)\ne0$.
+\item Flat limit: $y=H'$ satisfies $y'+\varepsilon Fy=-s(1+o(1))$. Lemma~\ref{lem:asym} with $c=\varepsilon F$, $h_0=-s$ gives $H'\sim-s/(\varepsilon\xi)$, so $|H|\to\infty$ logarithmically.
+\end{itemize}
+Both contradict $H\to0$.
+\end{proof}
+For $B>0$ a nonzero limiting state $-S_\infty/(qD)$ may balance the source. The Joule term $\sigma B_0^2U^2$ and the source $\propto AF'$ remain finite in the free stream, whereas the momentum equation uses $\sigma B_0^2(U-U_e)$. On $[0,L]$ the computed Nusselt number therefore drifts with $L$. In the flat case with $B=0$ the predicted drift $d\Nu/d\ln L\approx-\Nu_0S_\infty/(A_5\Pran)=-0.145$ compares with $-0.140$ measured; the drift is faster on the curved surface, and absent without these sources (Fig.~\ref{fig:trunc}b).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig6_truncation_dependence.pdf}
+\caption{Dependence on the truncation length $L$. (a)~Wall shear of the curved stagnation problem ($\kappa=1$, $\lambda=3$, $S=0.5$, $A_i=1$, $\mathrm{Gr}=0$) for the derived and the printed pressure-free equation. (b)~Nusselt number with and without free-stream Joule heating and $A$-source; $B=0$ throughout (flat: $\lambda=3$, $\Pran=3$, $A_6=1.2$; curved: printed momentum equation, $\kappa=1$).}\label{fig:trunc}
+\alttext{Panel a: wall shear against truncation length on a logarithmic axis; the derived equation gives values that keep changing, while the printed equation levels off. Panel b: Nusselt number against truncation length, drifting downward when free-stream sources are present and constant without them.}
+\end{figure}
+
+\section{Numerical methods and verification}\label{sec:numerics}
+
+\paragraph{Transcription.} The curved-sheet momentum problem is solved in two formulations that share no right-hand-side code: the pressure-eliminated equation~\eqref{eq:derived}, and the parent system \eqref{eq:radial}--\eqref{eq:tangential} with $P$ as a state variable. They agree to $1.5\times10^{-12}$ in $-(F''(0)-1/K)$ for $K=5,10,30$ and $L=10$--$240$, and to $2\times10^{-12}$ in the W2 flow. Symbolic elimination confirms Observation~\ref{obs:elim}.
+
+\paragraph{Discretization.} BVPs are solved by collocation (\texttt{solve\_bvp}; \citealp{SciPy2020,KierzenkaShampine2001}) and cross-checked against Chebyshev collocation \citep{Trefethen2000}. For the fourth-order problems the Chebyshev matrices become ill-conditioned beyond $N\approx90$, so we accept only results with residual $\le10^{-7}$ that agree between resolutions; for example, at $K=5$, $L=10$, $N=60$ and $90$ agree with collocation to $4\times10^{-10}$. Source-free results use the quadrature of Proposition~\ref{prop:bound} with analytic tails; doubling the number of nodes changes $\Nu$ by less than $3\times10^{-6}$ and the elasticity by less than $5\times10^{-7}$. The selected problem uses the asymptotic Robin condition $H'(L)=(-\varepsilon F(L)+(\mu-1)/F(L))H(L)$, which agrees with $H(L)=0$ to better than $10^{-12}$ in $\Nu$; slopes at the thresholds change by less than $10^{-9}$ between $L=12$ and $16$. The maps in Fig.~\ref{fig:reversal}(a,b) use central differences with $\pm2\%$ conductivity steps, whereas Table~\ref{tab:thresholds} uses the derivative (relative step $10^{-4}$); the two agree to within the map's grid spacing ($\Delta B=0.04$). Formula~\eqref{eq:exact} agrees with selected BVP solutions to $3\times10^{-14}$ ($S\in\{0,0.5,1\}$, $0\le\mu\le2.5$). Principal eigenvalues $q_1$ are computed from a finite-difference discretization of $T$ (step $0.005$; for $F=\xi$ it reproduces $q_1=2\varepsilon$ to $10^{-6}$). Start-up problems use Crank--Nicolson time stepping with a backward-Euler start; for $q<q_1$ the wall flux at $t=40$ equals that of the discrete steady state to $10^{-11}$, and Richardson extrapolation in the mesh width matches the selected BVP to $1.3\times10^{-7}$. The explicit solution~\eqref{eq:explicit} is evaluated by adaptive quadrature: it matches the Crank--Nicolson solutions as stated in Section~\ref{sec:sources}, the moment identity $\int_0^\infty y\Hsel=1/(\varepsilon(2-\mu))$ to $10^{-9}$, and at $t=15$ the scaled deviation $e^{(q_1-q)t}(H-\Hsel)$ matches $\kappa_\mu\xi e^{-\varepsilon\xi^2/2}$ to $10^{-7}$ ($\mu\in\{0.69,1.5,2.1\}$, $\xi\in\{0.5,1,2\}$).
+
+\paragraph{Domain length and benchmarks.} Flat stagnation-point flow reproduces \citet{Wang2008} to all printed digits. For the curved stretching sheet \citep{Sajid2010}, the value $1.15763$ ($K=5$) listed by several studies, as compiled by \citet[Table~2]{Dawar2024}, is reproduced exactly by truncation at $\xi_\infty=10$. The converged value is $1.150758$, in agreement with the value attributed in that compilation to \citet{RoscaPop2015}; the same holds for $K=10$ and $30$ (Table~\ref{tab:bench}, Figure~\ref{fig:bench}). We do not know the numerical settings of the original studies; truncation at $\xi_\infty=10$ reproduces their values.
+
+\begin{table}[t]\centering\small
+\caption{Benchmarks (identical digits from the eliminated and the pressure-retaining formulation). Curved-sheet references as compiled by \citet[Table~2]{Dawar2024}: first value from several studies, second attributed to \citet{RoscaPop2015}.}\label{tab:bench}
+\begin{tabular}{lccc}\toprule
+Quantity & Reference & Present, $L=10$ & Present, converged\\\midrule
+Flat stagnation $F''(0)$, $\lambda=0$ & $1.232588$ \citep{Wang2008} & --- & $1.232588$\\
+\hphantom{Flat stagnation $F''(0)$,} $\lambda=0.5$ & $0.71330$ & --- & $0.713295$\\
+\hphantom{Flat stagnation $F''(0)$,} $\lambda=2$ & $-1.88731$ & --- & $-1.887307$\\
+\hphantom{Flat stagnation $F''(0)$,} $\lambda=5$ & $-10.26475$ & --- & $-10.264749$\\\midrule
+Curved sheet $-(F''(0)-1/K)$, $K=5$ & $1.15763$ / $1.15076$ & $1.157631$ & $1.150758$\\
+\hphantom{Curved sheet $-(F''(0)-1/K)$,} $K=10$ & $1.07349$ / $1.07172$ & $1.073489$ & $1.071729$\\
+\hphantom{Curved sheet $-(F''(0)-1/K)$,} $K=30$ & $1.02353$ / $1.02315$ & $1.023531$ & $1.023157$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.55\textwidth]{fig7_benchmark_truncation.pdf}
+\caption{Curved stretching sheet: deviation of $-(F''(0)-1/K)$ from its converged value versus the truncation length; open circles mark the value repeated in the literature.}\label{fig:bench}
+\alttext{Logarithmic plot of the deviation of the curved-sheet wall-shear value from its converged value against truncation length for three curvature values; the deviation decreases with length, and open circles at length ten mark the literature value.}
+\end{figure}
+
+\paragraph{Reproducibility.} Every number quoted in this paper is recomputed by one script of the companion repository \citep{NagpalCode2026}, which reports $124$ checks against the quoted values.
+
+\section{Formal verification}\label{sec:formal}
+
+The mathematical results of Sections~\ref{sec:propagation}--\ref{sec:farfield} and Appendix~\ref{app:proofs} have been formalized in the Lean~4 proof assistant \citep{deMouraUllrich2021}, using the Mathlib library \citep{Mathlib2020}, and checked by Lean's kernel \citep{NagpalLean2026}. These are Propositions~\ref{prop:bound}, \ref{prop:nonunique}, \ref{prop:select}, \ref{prop:spectrum} and~\ref{prop:exact}--\ref{prop:energy}, Corollaries~\ref{cor:finite} and~\ref{cor:fixedC} (the latter for $S=0$), Lemmas~\ref{lem:unique}, \ref{lem:asym} and~\ref{lem:growth}, Theorem~\ref{thm:explicit}, Observations~\ref{obs:typo}--\ref{obs:cyl} and~\ref{obs:elim}, and the orientation criterion~\eqref{eq:orient}. Proposition~\ref{prop:startup} is formalized on truncated domains, uniformly in the domain length, which is how it is stated in items~1 and~3; its positivity and sign-change statements are formalized on the half-line.
+
+\paragraph{Scope.} The formal statements are at least as general as those given here; several hypotheses of an earlier version of this analysis proved unnecessary and have been dropped above. For example, the exponential approach of $F$ to $\xi+\delta$ is replaced by~(D), the condition $F''\to0$ is not needed in Proposition~\ref{prop:pressure}, and continuity of the coefficient is not needed in Lemma~\ref{lem:growth}. The formal proof of Proposition~\ref{prop:spectrum} is the Sturm-theoretic argument outlined above; the formal proof of decay in Proposition~\ref{prop:nonunique}(a) uses no special functions (Appendix~\ref{app:proofs}). The following are \emph{not} formalized: Remarks~\ref{rem:curved} and~\ref{rem:W2}; the clause $q>b^2/4$ of Remark~\ref{rem:constant}; the probabilistic representation of Remark~\ref{rem:prob}; the operator $T$ and its unitary equivalence; the half-line statements of Proposition~\ref{prop:startup}(1),(3) for a general drift, which would need parabolic existence theory; Corollary~\ref{cor:fixedC} for $S>0$ and Remark~\ref{rem:Mpos}, which are open; and all tables, figures and benchmark values, except the two certified values in Proposition~\ref{prop:exact}.
+
+\paragraph{Trust base.} The formalization comprises about $17\,000$ lines in $36$ files, together with six files of general results on linear second-order equations (global existence, Sturm comparison and separation, the Sturm--Picone theorem, Picone's inequality, and the Kneser and Lyapunov criteria). It uses Lean~v4.36.0 and Mathlib~v4.36.0. It contains no unproved statements or added axioms; every main theorem depends only on the three standard axioms of Lean's logic (propositional extensionality, choice and quotient soundness), and the whole environment was replayed independently with the \texttt{leanchecker} kernel checker. The Lean code was produced by an AI coding agent under the author's direction. The kernel certifies the proofs. The correspondence between each formal statement and the statement in this paper was checked line by line against the manuscript, by the agent; it has not yet been reviewed by an independent human expert.
+
+\paragraph{What the formalization changed.} Formalizing the start-up problem exposed that~\eqref{eq:startup}, read with $H$ continuous up to $t=0$, has no solution, because $H(0,0)$ would have to equal both $1$ and $0$; an early formal version based on that reading was vacuous. Definition~\ref{def:startup} is the correct reading, and it is the class in which Lemma~\ref{lem:unique} holds. The formalization also made explicit a step used without comment, the existence of solutions with arbitrary $H'(0)$ in Proposition~\ref{prop:nonunique}; it identified the weaker hypotheses noted above; and it produced the observation $\Nu_*=0$ at every odd $\mu$ in Proposition~\ref{prop:exact} and the closed form $6\pi/\Gamma(1/4)^2$.
+
+\section{Discussion}\label{sec:discussion}
+
+The results answer the opening question in three layers. Without volumetric sources and at fixed flow, a shape ranking is inherited from the conductivity closure, with its magnitude compressed by a provable factor. The closure ranking itself is decided at dilute order by the assumed orientation. With a temperature-proportional source the ranking can reverse, but only for a completed problem, and its location depends on whether the heating coefficient is taken proportional to $\knf$. Finally, the far-field formulation must be compatible with the equations before any of these comparisons is meaningful. This suggests five checks for comparative claims drawn from such models:
+\begin{enumerate}
+\item verify the $\phi\to0$ limit of every closure and state its $h\to0$ behaviour;
+\item state the orientation distribution behind any non-spherical closure; for uncoated long cylinders at dilute order, $t=1/(r+2)$ decides the ranking;
+\item when the energy equation is source-free, compare reported Nusselt differences with Corollary~\ref{cor:finite};
+\item when a temperature-proportional source is present, state the additional condition that selects the solution, check that the source is below its critical value, state which heating coefficient is held fixed in comparisons, and do not treat agreement between domain lengths as evidence of uniqueness;
+\item check that the far-field conditions are compatible with the equations, and report convergence with respect to $\xi_\infty$.
+\end{enumerate}
+In \citet{Sandeep2026} the cylindrical case leads at $B=0.6$ in one table ($1.8555$ versus $1.8393$). This is qualitatively consistent with a fixed-$B$ reversal, but the published problem includes free-stream sources and a curved stagnation flow, for which Propositions~\ref{prop:pressure} and~\ref{prop:energy} apply.
+
+For linear drift, Theorem~\ref{thm:explicit} also quantifies how long a transient computation must run before it represents the selected problem: the relative deviation of the wall flux decays like $e^{-(q_1-q)t}=e^{-\varepsilon(2-\mu)t}$, so the approach slows as the source approaches its critical value, and the deviation then has the shape of the ground state.
+
+\paragraph{Scope.} The analysis concerns the constant-property, single-phase model class with $\mathrm{Gr}=0$. Proposition~\ref{prop:bound} does not cover thermal--flow coupling, so other reversal mechanisms are not excluded. The closures are dilute effective-medium models, and the coated-particle maps refer to one material. The start-up characterization concerns the prescribed-flow transient with an initially unheated fluid. A derivation of the selection from a matched dimensional outer solution, existence of the start-up solution on the half-line for a general drift without the operator formulation, and existence for the curved stagnation problem with $M>0$ remain open.
+
+\section{Conclusions}\label{sec:conclusions}
+\begin{enumerate}
+\item In a source-free energy equation at fixed flow, conductivity differences reach the Nusselt number with the same sign and a magnitude bounded by $\ln[(A_6^s+\mathrm{Ra})/(A_6^c+\mathrm{Ra})]$; in the reference flows the shape effect on $\Nu$ is $0.12$--$0.20$ of that on $\knf$.
+\item For uncoated long cylinders at dilute order the sphere--cylinder ranking of closures is decided by the orientation distribution, through $\langle\cos^2\theta\rangle=1/(r+2)$; the printed spherical nanolayer closure has an exponent error.
+\item With a temperature-proportional source, finite-domain computations solve a problem completed by a zero slow-mode amplitude. In stagnation flow that completion is the long-time limit of a cold start-up with the flow held fixed, exactly when the source is below the principal eigenvalue. For linear drift the start-up problem is well posed and explicitly solvable, with the sharp rate $e^{-(q_1-q)t}$.
+\item For equal stretching and free-stream rates the selected solution is explicit. A conductivity reversal occurs at fixed source parameter beyond an exact threshold. At fixed dimensional heating coefficient it is absent for $S=0$ (proved); for $S>0$ it occurs only for $\mu>1$ (numerical evidence for $\lambda=1$; $\mu\approx1.15$--$1.75$ at stretching ratio~3, about $2.6$ times the fixed-$B$ source).
+\item The curved stagnation formulation with a uniform free stream forces an unbounded pressure, and free-stream Joule heating is incompatible with a decaying temperature. A commonly repeated curved-sheet benchmark is a truncation value.
+\item The theorems are machine-checked in Lean~4 under hypotheses weaker than those originally assumed.
+\end{enumerate}
+
+\section*{Funding}
+[To be completed by the author: name each funding source with grant numbers, or state that this research received no specific grant from any funding agency.]
+
+\section*{Conflict of interest}
+[To be completed by the author: declare any competing interests, or state that the author has no competing interests to declare.]
+
+\section*{Data availability}
+All code, computed outputs, figure-generation scripts and the manuscript source are available in the repository \citet{NagpalCode2026}, \url{https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis}. A single script recomputes every number quoted in the paper. The Lean formalization is available in the repository \citet{NagpalLean2026}, \url{https://github.com/bibek-nagpal/nanofluid-formalization-lean}.
+
+\section*{Acknowledgements}
+\paragraph{Use of AI tools.} Derivations, code, computations and draft text were prepared with the assistance of an AI system (Anthropic Claude) under the author's direction. Earlier drafts were checked with a second AI system (OpenAI GPT); these checks contributed counterexamples and the start-up interpretation of the selection condition (Section~\ref{sec:sources}). The Lean formalization of Section~\ref{sec:formal} was written by an AI coding agent (Claude Code, Anthropic) under the author's direction; its proofs are certified by the Lean kernel, and the faithfulness of its statements was checked by the agent, not yet by an independent human reviewer. The author takes responsibility for the content of the paper.
+
+\appendix
+\section{Proofs for Proposition~\ref{prop:nonunique}}\label{app:proofs}
+
+\begin{lemma}[Growth bound]\label{lem:growth}
+If $w$ is twice differentiable with $w''=m(\xi)w$ and $m(\xi)\to m_\infty\in\mathbb{R}$, then for every $\eta>0$, $|w|+|w'|=O\bigl(e^{(\sqrt{m_\infty^+}+\eta)\xi}\bigr)$.
+\end{lemma}
+\begin{proof}
+For $\lambda>0$ let $N=\lambda^2w^2+w'^2$. Then $N'=2(\lambda^2+m)ww'$, and $2\lambda|ww'|\le N$ gives $|N'|\le|\lambda^2+m|N/\lambda$. If $m_\infty\ge0$, take $\lambda=\sqrt{m_\infty}+\eta$; eventually $|\lambda^2+m|\le2\lambda^2$, so $N=O(e^{2\lambda\xi})$. If $m_\infty<0$, take $\lambda=\sqrt{-m_\infty}$; eventually $|\lambda^2+m|=|m-m_\infty|\le2\eta\lambda$, so $N=O(e^{2\eta\xi})$.
+\end{proof}
+
+\paragraph{Proof of (a): decay.} Assume $F/\xi\to1$, $F'\to1$ and $q>0$. On an interval where $F>0$, the energy $H'^2+qH^2$ has derivative $-2\varepsilon FH'^2\le0$, so $H$ and $H'$ are bounded. The function $Z=H'+(q/(\varepsilon F))H$ satisfies $Z'=-aZ-bH$ with $a=\varepsilon F-q/(\varepsilon F)\sim\varepsilon\xi$ and $b=q^2/(\varepsilon^2F^2)+qF'/(\varepsilon F^2)=O(\xi^{-2})$, so $Z=O(\xi^{-3})$. Then $(H^2)'=2HZ-(2q/(\varepsilon F))H^2\le-(c/\xi)H^2+C\xi^{-3}$ for some $c>0$, which forces $H^2\to0$.
+
+\paragraph{Proof of (a): modes.} Assume (D) and let $w=x^\mu H$. Then
+\[w''+\Bigl(\varepsilon F-\frac{2\mu}{x}\Bigr)w'+\Bigl(\frac{\mu(\mu+1)}{x^2}-\frac{\varepsilon\mu r}{x}\Bigr)w=0,\]
+with first-order coefficient $\sim\varepsilon\xi$ and zeroth-order coefficient $O(\xi^{-2})$. For large $X$ the energy $w^2+\xi^2w'^2$ grows on $[X,\infty)$ by at most a bounded factor, so $w$ is bounded; then $w'=O(\xi^{-2})$, so $\ell=\lim w$ exists and $x^{\mu+1}H'=xw'-\mu w\to-\mu\ell$. Data $w(X)=1$, $w'(X)=0$ at a large $X$ give $\ell\ne0$, hence a slow solution $H_s$. The Wronskian of two solutions is a multiple of $e^{-\varepsilon\Phi}$, and reduction of order gives the second solution $H_f=H_s\int_\xi^\infty e^{-\varepsilon\Phi}H_s^{-2}$, which satisfies $\ell(H_f)=0$; a Laplace-type estimate of the tail integral, with $\Phi'=F\sim x$, gives $\varepsilon^{-1}x^{\mu-1}e^{-\varepsilon\Phi}(1+o(1))$ for this solution, so that $\varepsilon H_s\int_\xi^\infty e^{-\varepsilon\Phi}H_s^{-2}$ has the normalization of Proposition~\ref{prop:nonunique}(a), and $H_f'=-\varepsilon xH_f(1+o(1))$. Since $\ell$ is linear and $\ell(H_s)\ne0$, the solutions with $\ell=0$ form the line spanned by $H_f$. If $r\in L^1$, then $\Phi=x^2/2-\delta^2/2+\int_0^\xi r$ with a convergent integral, which gives the Gaussian form. For $F=\xi$, $M(a,b,-X)=e^{-X}M(b-a,b,X)$ and $M(a,b,X)\sim\Gamma(b)\Gamma(a)^{-1}e^XX^{a-b}$ \citep{Lebedev1972,DLMF} show that the slow coefficients of $E$ and $O$ are multiples of $1/\Gamma(\frac{1-\mu}{2})$ and $1/\Gamma(1-\frac{\mu}{2})$, which vanish for the stated integers.
+
+\paragraph{Proof of (b).} Let $p=(1+\varepsilon\kappa F)/R$ and $H=e^{-\Psi}w$, $\Psi=\frac12\int_0^\xi p$. Then $w''+Qw=0$ with $Q=q-p^2/4-p'/2\to q$. The hypotheses give $F'\in L^1$ ($F'\ge0$, $F$ bounded) and $F''\in L^1$, hence $p',p''\in L^1$ and $Q'=-pp'/2-p''/2\in L^1$. For $\xi\ge\xi_0$ with $Q\ge q/2$, the energy $\mathcal{F}=w'^2+Qw^2$ satisfies $\mathcal{F}'=Q'w^2$, so $|\mathcal{F}'|\le(2|Q'|/q)\mathcal{F}$, and $\mathcal{F}$ is bounded above and below by positive constants for a nontrivial solution. Since $H'=e^{-\Psi}(w'-pw/2)$ and $p\to0$, $H^2+H'^2/q\asymp e^{-2\Psi}\mathcal{F}$. Finally $p\ge a_0/R$ because $F$ is nondecreasing, and if $F_\infty-F=O(R^{-\gamma})$ then $\int(a_\infty/R-p)$ converges.
+
+\paragraph{Proof of (c).} With $p$ as above, $p\to\varepsilon\kappa$ and $p'\to0$. Hence $w''=mw$ with $m=p^2/4+p'/2-q\to\varepsilon^2\kappa^2/4-q$. Lemma~\ref{lem:growth} and $\Psi=\frac12\varepsilon\kappa\xi(1+o(1))$ give the bound, and $\sigma>0$ because $q>0$.
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}

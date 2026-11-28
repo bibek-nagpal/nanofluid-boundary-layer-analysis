@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper and this repository."
+title: "nanofluid-boundary-layer-analysis: code, data and manuscript for 'Reliability of particle-shape rankings in nanofluid boundary-layer models'"
+type: software
+authors:
+  - family-names: "Nagpal"
+    given-names: "Bibek"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/bibek-nagpal/nanofluid-boundary-layer-analysis"
+keywords:
+  - nanofluids
+  - boundary layers
+  - heat transfer
+  - similarity solutions
+  - Sturm-Liouville problems
+  - formal verification
+  - reproducible research
+references:
+  - type: article
+    title: "Reliability of particle-shape rankings in nanofluid boundary-layer models: conductivity sensitivity, internal heating and far-field consistency"
+    authors:
+      - family-names: "Nagpal"
+        given-names: "Bibek"
+    status: in-preparation
+  - type: software
+    title: "NanofluidFormal: a Lean 4 formalization of 'Reliability of particle-shape rankings in nanofluid boundary-layer models'"
+    authors:
+      - family-names: "Nagpal"
+        given-names: "Bibek"
+    repository-code: "https://github.com/bibek-nagpal/nanofluid-formalization-lean"
+    license: Apache-2.0
