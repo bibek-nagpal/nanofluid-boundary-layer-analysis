@@ -7,8 +7,8 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `.gitignore` | 391 | af66fbbaf9edb122 | repository metadata |
 | `CITATION.cff` | 1267 | f424bd7426fe031c | repository metadata |
 | `LICENSE` | 1069 | 8708f13be96457ea | repository metadata |
-| `LICENSE-CC-BY-4.0.md` | 854 | 4a995383fe1c32f2 | repository metadata |
-| `README.md` | 7029 | 0e22edb5e82ecc9e | repository metadata |
+| `LICENSE-CC-BY-4.0.md` | 879 | 726631be4f22eaad | repository metadata |
+| `README.md` | 7147 | ef544f368300ae0e | repository metadata |
 | `docs/claim_map.md` | 7421 | ce0e18d9dcd13a22 | documentation |
 | `docs/reproducibility.md` | 7076 | 114ed17fa0b7b0f0 | documentation |
 | `experiments/_bootstrap.py` | 242 | f54889e021bb8a51 | study / figure script |
@@ -37,6 +37,7 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `experiments/symbolic/dilute_ranking.py` | 1079 | 016c434e4558ed4e | study / figure script |
 | `experiments/symbolic/eliminate_pressure.py` | 1105 | a61769e6dd6b3a32 | study / figure script |
 | `experiments/symbolic/jensen_check.py` | 903 | 02012d06f46a3040 | study / figure script |
+| `paper/abbrvnat.bst` | 26532 | 9ab1f8c5dfdb7e24 | manuscript |
 | `paper/figures/fig1_closures.pdf` | 28165 | 752426e6a72f4499 | manuscript |
 | `paper/figures/fig2_ranking_maps.pdf` | 50762 | 7599dacfec9426c8 | manuscript |
 | `paper/figures/fig3_sourcefree_propagation.pdf` | 33899 | 8180c20a0c36a100 | manuscript |
@@ -44,9 +45,9 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `paper/figures/fig5_reversal_thresholds.pdf` | 24546 | 3703a0964530fd91 | manuscript |
 | `paper/figures/fig6_truncation_dependence.pdf` | 29368 | 0282d9d2261ed4f5 | manuscript |
 | `paper/figures/fig7_benchmark_truncation.pdf` | 21060 | 13a29aec74a1a3ce | manuscript |
-| `paper/ima-authoring-template.cls` | 83123 | 683ed92c0c6fcf25 | manuscript |
-| `paper/main.pdf` | 470561 | ff343e308d70b7d4 | manuscript |
-| `paper/main.tex` | 80865 | f85aea898b87f865 | manuscript |
+| `paper/ima-authoring-template.cls` | 83009 | 58305dbce09c1e88 | manuscript |
+| `paper/main.pdf` | 474464 | 8c100d8046ff427c | manuscript |
+| `paper/main.tex` | 84511 | f0b20c28c2cea7e0 | manuscript |
 | `paper/references.bib` | 10254 | 35cacc221f70860a | manuscript |
 | `pytest.ini` | 27 | c809c969ec7e11b9 | repository metadata |
 | `requirements-lock.txt` | 126 | a2191f240e718fb0 | repository metadata |
