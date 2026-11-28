@@ -8,7 +8,7 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `CITATION.cff` | 1267 | f424bd7426fe031c | repository metadata |
 | `LICENSE` | 1069 | 8708f13be96457ea | repository metadata |
 | `LICENSE-CC-BY-4.0.md` | 854 | 4a995383fe1c32f2 | repository metadata |
-| `README.md` | 7175 | 5be520baa577921f | repository metadata |
+| `README.md` | 7029 | 0e22edb5e82ecc9e | repository metadata |
 | `docs/claim_map.md` | 7421 | ce0e18d9dcd13a22 | documentation |
 | `docs/reproducibility.md` | 7076 | 114ed17fa0b7b0f0 | documentation |
 | `experiments/_bootstrap.py` | 242 | f54889e021bb8a51 | study / figure script |
@@ -45,9 +45,9 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `paper/figures/fig6_truncation_dependence.pdf` | 29368 | 0282d9d2261ed4f5 | manuscript |
 | `paper/figures/fig7_benchmark_truncation.pdf` | 21060 | 13a29aec74a1a3ce | manuscript |
 | `paper/ima-authoring-template.cls` | 83123 | 683ed92c0c6fcf25 | manuscript |
-| `paper/main.pdf` | 471562 | 7fe2884dc42e20f2 | manuscript |
-| `paper/main.tex` | 81772 | e699aa52b3ad5b75 | manuscript |
-| `paper/references.bib` | 10238 | fc0728b13eb4e03c | manuscript |
+| `paper/main.pdf` | 470561 | ff343e308d70b7d4 | manuscript |
+| `paper/main.tex` | 80865 | f85aea898b87f865 | manuscript |
+| `paper/references.bib` | 10254 | 35cacc221f70860a | manuscript |
 | `pytest.ini` | 27 | c809c969ec7e11b9 | repository metadata |
 | `requirements-lock.txt` | 126 | a2191f240e718fb0 | repository metadata |
 | `requirements.txt` | 257 | 010a0fd0d0736e69 | repository metadata |
