@@ -1,0 +1,2 @@
+derived - (G'+G/R - ...) : 0
+printed - derived        : (2*A1*kappa*(kappa + xi)*F(xi)*Derivative(F(xi), xi) + A4*Gr*(kappa + xi)*(-Derivative(H(xi), xi) + Derivative(H(xi), (xi, 2)))*(kappa**3 + 3*kappa**2*xi + 3*kappa*xi**2 + xi**3) + A4*Gr*(-H(xi) + Derivative(H(xi), xi))*(kappa**3 + 3*kappa**2*xi + 3*kappa*xi**2 + xi**3))/((kappa + xi)*(kappa**3 + 3*kappa**2*xi + 3*kappa*xi**2 + xi**3))

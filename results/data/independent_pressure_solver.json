@@ -1,0 +1,137 @@
+{
+ "curved_benchmark_two_formulations": [
+  {
+   "K": 5.0,
+   "L": 10.0,
+   "parent": 1.1576312083046973,
+   "eliminated": 1.1576312083046805,
+   "parent_status": 0,
+   "parent_max_res": 9.992348036526291e-11
+  },
+  {
+   "K": 5.0,
+   "L": 60.0,
+   "parent": 1.1507675127560058,
+   "eliminated": 1.150767512755751,
+   "parent_status": 0,
+   "parent_max_res": 9.988180645569211e-11
+  },
+  {
+   "K": 5.0,
+   "L": 240.0,
+   "parent": 1.1507577569607086,
+   "eliminated": 1.1507577569593646,
+   "parent_status": 0,
+   "parent_max_res": 9.995679754829557e-11
+  },
+  {
+   "K": 10.0,
+   "L": 10.0,
+   "parent": 1.0734886092359972,
+   "eliminated": 1.0734886092359883,
+   "parent_status": 0,
+   "parent_max_res": 9.975439327743144e-11
+  },
+  {
+   "K": 10.0,
+   "L": 60.0,
+   "parent": 1.0717292339041866,
+   "eliminated": 1.0717292339040032,
+   "parent_status": 0,
+   "parent_max_res": 9.983678387737911e-11
+  },
+  {
+   "K": 10.0,
+   "L": 240.0,
+   "parent": 1.0717292165482104,
+   "eliminated": 1.0717292165466863,
+   "parent_status": 0,
+   "parent_max_res": 9.98471344757081e-11
+  },
+  {
+   "K": 30.0,
+   "L": 10.0,
+   "parent": 1.0235310741471353,
+   "eliminated": 1.0235310741471353,
+   "parent_status": 0,
+   "parent_max_res": 9.977966337080709e-11
+  },
+  {
+   "K": 30.0,
+   "L": 60.0,
+   "parent": 1.0231571871517162,
+   "eliminated": 1.0231571871516423,
+   "parent_status": 0,
+   "parent_max_res": 9.979979264430174e-11
+  },
+  {
+   "K": 30.0,
+   "L": 240.0,
+   "parent": 1.0231571871516805,
+   "eliminated": 1.0231571871513523,
+   "parent_status": 0,
+   "parent_max_res": 9.974073659646702e-11
+  }
+ ],
+ "W2_flow_two_formulations": {
+  "Fpp0_parent": -1.7279419246707084,
+  "Fpp0_elim": -1.7279419246706842,
+  "Finf_parent": 1.1043625983641014,
+  "Finf_elim": 1.104362598364504,
+  "max_abs_F_diff": 1.6833201499366623e-12
+ },
+ "chebyshev_acceptance": [
+  {
+   "case": "curved sheet K=5, L=10",
+   "N": 60,
+   "value": 1.1576312083384606,
+   "res_norm": 1.1548164362707586e-09,
+   "flag": true
+  },
+  {
+   "case": "curved sheet K=5, L=10",
+   "N": 90,
+   "value": 1.1576312086786051,
+   "res_norm": 2.3551971773771822e-08,
+   "flag": true
+  },
+  {
+   "case": "curved sheet K=5, L=10",
+   "N": 120,
+   "value": 1.1576312085488607,
+   "res_norm": 2.78734906711698e-07,
+   "flag": true
+  },
+  {
+   "case": "curved sheet K=5, L=10",
+   "N": 160,
+   "value": 1.1999999997906998,
+   "res_norm": 0.24605059943612273,
+   "flag": false
+  },
+  {
+   "case": "W2 source-free Pr=6.2, L=20",
+   "N": 80,
+   "value": 4.423257172434108,
+   "bvp": 4.423257352420089,
+   "res_norm": 3.5823625843534046e-08,
+   "flag": true
+  },
+  {
+   "case": "W2 source-free Pr=6.2, L=20",
+   "N": 120,
+   "value": 4.423257378459828,
+   "bvp": 4.423257352420089,
+   "res_norm": 1.1112837008822325e-07,
+   "flag": false
+  },
+  {
+   "case": "W2 source-free Pr=6.2, L=20",
+   "N": 160,
+   "value": 4.423257352144708,
+   "bvp": 4.423257352420089,
+   "res_norm": 7.967084536902902e-07,
+   "flag": false
+  }
+ ]
+}

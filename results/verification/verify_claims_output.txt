@@ -1,0 +1,126 @@
+PASS  r: computed 9.787928222, quoted 9.79
+PASS  orientation threshold 1/(r+2): computed 0.08483254913, quoted 0.085
+PASS  C_phi murshed_sphere: computed 5.425741321, quoted 5.43
+PASS  C_phi murshed_cylinder: computed 4.341017623, quoted 4.34
+PASS  C_phi coated_sphere: computed 2.704159995, quoted 2.7
+PASS  C_phi maxwell: computed 2.236507058, quoted 2.24
+PASS  C_phi coated_cyl_transverse: computed 1.862984387, quoted 1.86
+PASS  C_phi rayleigh2d: computed 1.629215182, quoted 1.63
+PASS  C_phi hc6: computed 3.565581908, quoted 3.57
+PASS  C_phi random_cyl: computed 4.015452862, quoted 4.02
+PASS  C_phi coated_cyl_random: computed 4.311298999, quoted 4.31
+PASS  k(0.05) murshed_sph_printed: computed 1.344861404, quoted 1.345
+PASS  k(0.05) murshed_sph: computed 1.27899971, quoted 1.279
+PASS  k(0.05) coated_sph: computed 1.141589337, quoted 1.142
+PASS  k(0.05) maxwell: computed 1.116155046, quoted 1.116
+PASS  k(0.05) murshed_cyl: computed 1.224132501, quoted 1.224
+PASS  k(0.05) coated_cyl_transverse: computed 1.097699537, quoted 1.098
+PASS  k(0.05) rayleigh2d: computed 1.084919565, quoted 1.085
+PASS  k(0.05) hc6: computed 1.183738553, quoted 1.184
+PASS  k(0.05) random_cyl: computed 1.206376505, quoted 1.206
+PASS  k(0.05) coated_cyl_random: computed 1.222472668, quoted 1.222
+PASS  coated counterexample sphere (r=g=2, h/a=0.5): computed 2.53125, quoted 2.53
+PASS  coated counterexample random cylinder: computed 1.75, quoted 1.75
+PASS  zero-layer inflation g(r+2)/(r+2g): computed 2.239925604, quoted 2.24
+PASS  72-case min elasticity: computed 0.0209253192, quoted 0.021
+PASS  72-case max elasticity: computed 0.3423511066, quoted 0.342
+PASS  72-case max ratio to bound: computed 0.3692903012, quoted 0.37
+PASS  bound holds in all 72 cases
+PASS  W2 low-Pr case Nu: computed 0.7269787506, quoted 0.72698
+PASS  W2 low-Pr case elasticity: computed 0.02418610217, quoted 0.02419
+PASS  W1 dNu% Murshed pair: computed 0.8621642246, quoted 0.86
+PASS  W1 Corollary 3.2 holds for Murshed pair
+PASS  W2 dNu% Murshed pair: computed 0.520485233, quoted 0.52
+PASS  W2 Corollary 3.2 holds for Murshed pair
+PASS  quadrature node doubling changes Nu < 3e-6 (max 2.22e-06)
+PASS  truncation H(30)=0 overestimates low-Pr W2 elasticity by ~0.15: computed 0.1514635961, quoted 0.15
+PASS  Nu* (mu=0.69 example): computed 0.4157930155, quoted 0.41579
+PASS  Nu for c*/2: computed 0.2078965077, quoted 0.2079
+PASS  closed form vs IVP (max err): computed 3.506084312e-13, quoted 0.0
+PASS  outer amplitude C=0.2, L=24: computed 0.2293604179, quoted 0.22936
+PASS  outer amplitude C=0.2, L=96: computed 0.2290662974, quoted 0.22907
+PASS  outer amplitude C=0.2, L=192: computed 0.2290516707, quoted 0.22905
+PASS  outer amplitude C=0.2, exact limit: computed 0.2290467968, quoted 0.229047
+PASS  outer amplitude C=0 at L=12: computed 0.4157930155, quoted 0.41579
+PASS  W2 flow: F' >= 0 (to 1e-12)
+PASS  W2 flow: F'' <= 0 on [0,60] (to 1e-12)
+PASS  W2 flow: decay rate of F': computed 1.189478796, quoted 1.19
+PASS  shifted fast mode: corrected log-ratio varies 0.0017 (<0.01) on [8,12]
+PASS  unshifted form: log-ratio drifts 2.85 (>2) on [8,12]
+PASS  q1 for F=xi equals 2 eps (eps=0.6): computed 1.199999297, quoted 1.2
+PASS  start-up H(1,60) - selected, mu=0.4: computed -8.889536315e-07, quoted 0.0
+PASS  start-up H(1,60) - selected, mu=0.69: computed -9.283061292e-07, quoted 0.0
+PASS  start-up H(1,60) - selected, mu=1.5: computed -4.913118057e-07, quoted 0.0
+PASS  start-up grows for mu=2.1 (H(1,60) > 100)
+PASS  W1 B_c at Pr=1: computed 2.423484742, quoted 2.42
+PASS  W1 selected Nu, B=0.36: computed 1.446743477, quoted 1.44674
+PASS  W1 start-up Nu(40) - selected, B=0.36: computed 3.272012531e-05, quoted 0.0
+PASS  W1 selected Nu, B=0.6: computed 1.251698083, quoted 1.2517
+PASS  W1 start-up Nu(40) - selected, B=0.6: computed 3.14982561e-05, quoted 0.0
+PASS  W1 selected Nu, B=1.0: computed 0.8554959212, quoted 0.8555
+PASS  W1 start-up Nu(40) - selected, B=1.0: computed 2.644225848e-05, quoted 0.0
+PASS  W1 start-up diverges for B=3 > B_c
+PASS  W2 start-up growth rate (B=0.2): computed 0.1614367245, quoted 0.16
+PASS  W2 start-up growth rate (B=0.6): computed 0.4505633584, quoted 0.45
+PASS  explicit start-up vs Crank-Nicolson, mu=0.4, t=2 (relative): computed 2.429139241e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=0.4, t=10 (relative): computed 1.704685825e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=0.69, t=2 (relative): computed 2.689764102e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=0.69, t=10 (relative): computed 1.527711251e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=1.5, t=2 (relative): computed 2.818250142e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=1.5, t=10 (relative): computed 4.54786961e-07, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=2.1, t=2 (relative): computed 1.026936251e-06, quoted 0.0
+PASS  explicit start-up vs Crank-Nicolson, mu=2.1, t=10 (relative): computed -1.077860777e-06, quoted 0.0
+PASS  first moment of H_sel = 1/(eps(2-mu)), mu=0.0: computed 1, quoted 1.0
+PASS  first moment of H_sel = 1/(eps(2-mu)), mu=0.69: computed 1, quoted 1.0
+PASS  first moment of H_sel = 1/(eps(2-mu)), mu=1.5: computed 1, quoted 1.0
+PASS  first moment of H_sel = 1/(eps(2-mu)), mu=2.1: computed 1, quoted 1.0
+PASS  first moment of H_sel = 1/(eps(2-mu)), mu=2.5: computed 1, quoted 1.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=0.69, xi=0.5, t=15 (relative): computed 8.589294609e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=0.69, xi=1.0, t=15 (relative): computed 7.233090349e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=0.69, xi=2.0, t=15 (relative): computed 1.808272643e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=1.5, xi=0.5, t=15 (relative): computed 4.340543924e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=1.5, xi=1.0, t=15 (relative): computed 3.655194813e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=1.5, xi=2.0, t=15 (relative): computed 9.137985924e-10, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=2.1, xi=0.5, t=15 (relative): computed -1.142248629e-09, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=2.1, xi=1.0, t=15 (relative): computed -9.618934538e-10, quoted 0.0
+PASS  limit profile kappa xi exp(-eps xi^2/2), mu=2.1, xi=2.0, t=15 (relative): computed -2.40473419e-10, quoted 0.0
+PASS  kappa (mu=0.69, eps=0.6): computed -0.4717852849, quoted -0.471785
+PASS  mu*(A6/D=1): computed 0.3966641288, quoted 0.3967
+PASS  mu*(A6/D=0.7): computed 0.3198107588, quoted 0.3198
+PASS  mu*(A6/D=0.5): computed 0.2545658026, quoted 0.2546
+PASS  mu*(A6/D=1.15/1.65): computed 0.3189192392, quoted 0.3189
+PASS  elasticity formula vs FD (mu=0.345): computed -0.04627837116, quoted -0.04628
+PASS  Nu*(mu=2.5, eps=D=1): computed 1.433966392, quoted 1.434
+PASS  Nu*(mu=2.5) equals 6 pi / Gamma(1/4)^2: computed 1.972152263e-31, quoted 0.0
+PASS  Nu*(mu=2.5) in certified interval (1.4338, 1.4342)
+PASS  mu*(A6/D=1.0) in certified interval (0.39665, 0.39675)
+PASS  mu*(A6/D=0.7) in certified interval (0.31975, 0.31985)
+PASS  mu*(A6/D=0.5) in certified interval (0.25455, 0.25465)
+PASS  Nu* = 0 at odd mu (S = 0): mu = 1, 3, 5
+PASS  truncation error D/I(L) for F = xi (mu=0.69, L=4): computed 0.0105023798, quoted 0.0105
+PASS  selected solution changes sign at mu=2.5
+PASS  selected solution positive at mu=1.9
+PASS  Nu* < 0 at mu=1.5
+PASS  Hermite closed form vs BVP (S=0.5): computed 2.220446049e-16, quoted 0.0
+PASS  exact S=0, A6=1.05, fixed B: computed 0.4670526815, quoted 0.467053
+PASS  exact S=0, A6=1.05, fixed C: computed 0.4029963073, quoted 0.402996
+PASS  exact S=0, A6=1.3, fixed B: computed 0.3231103023, quoted 0.32311
+PASS  exact S=0, A6=1.3, fixed C: computed 0.434281641, quoted 0.434282
+PASS  Corollary 5.14 formula vs FD (mu=0.6, S=0.5, A5Pr=1.0): computed 0, quoted 0.0
+PASS  Corollary 5.14 formula vs FD (mu=1.3, S=0.5, A5Pr=1.0): computed 0, quoted 0.0
+PASS  Corollary 5.14 formula vs FD (mu=0.8, S=1.0, A5Pr=6.2): computed 0, quoted 0.0
+PASS  Corollary 5.14: Nu at mu=1 equals A5Pr S (S=0.5, A5Pr=1): computed 0.5, quoted 0.5
+PASS  W1 reversal, fixed B, Pr=1: computed 0.3594539364, quoted 0.3595
+PASS  W1 reversal, fixed C, Pr=1: computed 0.9557318584, quoted 0.9557
+PASS  ratio fixed-C / fixed-B threshold (Pr=1): computed 2.658843767, quoted 2.66
+PASS  mu at fixed-B threshold (Pr=1): computed 0.4336817993, quoted 0.434
+PASS  mu at fixed-C threshold (Pr=1): computed 1.153092149, quoted 1.153
+PASS  Corollary 5.14: Q > 0 on 25-point sub-grid (min 0.282)
+PASS  curved sheet K=5, L=10 (parent formulation): computed 1.157631208, quoted 1.157631
+PASS  curved sheet K=5, L=240 (parent formulation): computed 1.150757757, quoted 1.150758
+PASS  flat stagnation F''(0), lambda=0.0 (Wang 2008 benchmark): computed 1.232587657, quoted 1.232588
+PASS  flat stagnation F''(0), lambda=2.0 (Wang 2008 benchmark): computed -1.887306672, quoted -1.887307
+PASS  flat stagnation F''(0), lambda=5.0 (Wang 2008 benchmark): computed -10.26474931, quoted -10.264749
+PASS  flat drift slope (L=20..80, B=0): computed -0.1405903251, quoted -0.14
+
+ALL PASS
