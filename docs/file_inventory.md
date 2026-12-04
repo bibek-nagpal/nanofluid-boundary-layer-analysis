@@ -18,7 +18,7 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `experiments/run_bench_flow.py` | 1272 | 51c74e4526f2aaa1 | study / figure script |
 | `experiments/run_bench_truncation.py` | 1032 | 768a040f767ccf91 | study / figure script |
 | `experiments/run_corollary2_grid.py` | 1679 | 7709da33c8f6fc22 | study / figure script |
-| `experiments/run_energy_curved_drift.py` | 1170 | a337e36da8e809c0 | study / figure script |
+| `experiments/run_energy_curved_drift.py` | 1330 | 4887c0aa9a33c6ab | study / figure script |
 | `experiments/run_exact_hermite_check.py` | 954 | 9ea71e9bc12b6f7a | study / figure script |
 | `experiments/run_exact_source_solution.py` | 3455 | 3636a5331c2174ad | study / figure script |
 | `experiments/run_farfield_precise.py` | 1451 | ab3f8a3306ce36ff | study / figure script |
@@ -46,8 +46,8 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `paper/figures/fig6_truncation_dependence.pdf` | 29368 | 0282d9d2261ed4f5 | manuscript |
 | `paper/figures/fig7_benchmark_truncation.pdf` | 21060 | 13a29aec74a1a3ce | manuscript |
 | `paper/ima-authoring-template.cls` | 83009 | 58305dbce09c1e88 | manuscript |
-| `paper/main.pdf` | 477688 | d52e51917db136d2 | manuscript |
-| `paper/main.tex` | 86675 | c34fa0c5ec347cc0 | manuscript |
+| `paper/main.pdf` | 478450 | 55844c49a1a2e3f6 | manuscript |
+| `paper/main.tex` | 87029 | 44950afbf9616322 | manuscript |
 | `paper/references.bib` | 10254 | 35cacc221f70860a | manuscript |
 | `pytest.ini` | 27 | c809c969ec7e11b9 | repository metadata |
 | `requirements-lock.txt` | 126 | a2191f240e718fb0 | repository metadata |
@@ -55,7 +55,7 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `results/data/bench_flow.txt` | 783 | 6c1502f093326cc5 | computed output |
 | `results/data/corollary2_grid.json` | 272295 | 8d53509ca2e5f1e6 | computed output |
 | `results/data/curved_sheet_truncation.json` | 1514 | 08d411fdf3a26bab | computed output |
-| `results/data/energy_curved_drift.json` | 594 | f1bab840dc42508a | computed output |
+| `results/data/energy_curved_drift.json` | 595 | 0226dac038e8df7a | computed output |
 | `results/data/exact_hermite_check.json` | 1380 | 8ef8b108a409789e | computed output |
 | `results/data/exact_source_solution.json` | 2468 | fb7b8045e0c61d11 | computed output |
 | `results/data/farfield_precise.json` | 4983 | 27566e93269fe6fc | computed output |
@@ -71,7 +71,7 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `results/data/symbolic_eliminate_pressure.txt` | 394 | 2de68175953b63b7 | computed output |
 | `results/data/symbolic_jensen_check.txt` | 276 | 1f9f44f8bf311f81 | computed output |
 | `results/data/w1_reversal_thresholds.json` | 2969 | 4b63a4a02f5712f4 | computed output |
-| `results/data/w1_selected.json` | 24173 | 815d738e1452cbb0 | computed output |
+| `results/data/w1_selected.json` | 24257 | e814b4644ea69c96 | computed output |
 | `results/data/w2_unsteady.json` | 10306 | 4fa9e25477055f6e | computed output |
 | `results/data/wellposedness.json` | 1747 | 313cdc9e8cc68173 | computed output |
 | `results/figures/fig1_closures.pdf` | 28165 | 752426e6a72f4499 | figure |
@@ -88,11 +88,11 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `results/figures/fig6_truncation_dependence.png` | 177367 | b39dd01fafda8856 | figure |
 | `results/figures/fig7_benchmark_truncation.pdf` | 21060 | 13a29aec74a1a3ce | figure |
 | `results/figures/fig7_benchmark_truncation.png` | 105569 | 2bacc936196d580e | figure |
-| `results/verification/verify_claims_output.txt` | 9213 | 178f6b16b843a240 | verification transcript |
+| `results/verification/verify_claims_output.txt` | 9235 | 70f58097be7d12fb | verification transcript |
 | `src/closures.py` | 5852 | e8d55926f287b7ad | library module |
 | `src/curved_bvp.py` | 7180 | 83a88b2a05955cd7 | library module |
 | `src/exact_hermite_check.py` | 1258 | fb8eb5000d9b80cf | library module |
-| `src/exact_source_solution.py` | 1729 | ad5ba1cd2c083fc7 | library module |
+| `src/exact_source_solution.py` | 1957 | bbf952871669708f | library module |
 | `src/flat_bvp.py` | 2733 | 5fdf89d6e2723bb6 | library module |
 | `src/independent_pressure_solver.py` | 1563 | d470f4376c3e12a6 | library module |
 | `src/repo_paths.py` | 473 | b9332495a829d86e | library module |
@@ -100,8 +100,8 @@ Sizes in bytes; SHA-256 truncated to 16 hex digits. This file is not listed.
 | `src/startup_explicit.py` | 3471 | 9ec413b3d1d83396 | library module |
 | `src/thermal_tools.py` | 4506 | f0c5c49158767d40 | library module |
 | `src/verification_tools.py` | 5884 | 5a0ec597f0b13964 | library module |
-| `src/w1_selected.py` | 3198 | f9927013bb6ffe72 | library module |
+| `src/w1_selected.py` | 3288 | 8178db6f73eed145 | library module |
 | `src/w2_unsteady.py` | 2126 | c2933f8a0aa93f3e | library module |
 | `tests/_bootstrap.py` | 242 | f54889e021bb8a51 | test |
 | `tests/test_quick.py` | 2872 | 951de20d4f9531b0 | test |
-| `tests/verify_claims.py` | 11150 | afe5be0e304ad14d | test |
+| `tests/verify_claims.py` | 11144 | ea291f27458142e1 | test |

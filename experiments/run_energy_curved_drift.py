@@ -1,5 +1,5 @@
 """Energy equation (13) on the curved stagnation configuration with the (well-behaved) printed momentum equation:
-with free-stream sources the far field gives H' -> -s/c (constant), so Nu should drift ~ linearly in L."""
+with free-stream sources the far field gives H' -> -S_inf/(A5 Pr kappa) (constant), so Nu should drift ~ linearly in L."""
 import _bootstrap  # noqa: F401  (adds src/ to sys.path)
 from repo_paths import DATA, FIGURES, VERIFY  # noqa: F401
 import json, numpy as np
@@ -12,6 +12,8 @@ for name,over in [("Br=0.1,A=0.01",dict(Br=0.1,A=0.01)),("Br=0,A=0",dict(Br=0.0,
         o,sol=solve_collocation(p,L=L,tol=1e-8,guess=g,n0=600); g=(sol.x,sol.y) if o['status']==0 else g
         r.append((L,o['status'],o['Nu'])); print(name,L,o['status'],round(o['Nu'],5),flush=True)
     rows[name]=r
-s=pr['A3']*0.1*1.0+pr['A1']*1.2/pr['A2']*0.01; c=pr['A5']*3.0*1.0/(1.2+0.5)
-print("far-field slope H'(inf) predicted = -s/c =",-s/c)
-json.dump(dict(rows=rows,predicted_Hprime_inf=-s/c),open(DATA / 'energy_curved_drift.json','w'),indent=1)
+# Far field of (13) with F/R -> 1: A5 Pr kappa H' -> -S_inf, so H'(inf) = -S_inf/(A5 Pr kappa); D cancels.
+S_inf=pr['A3']*0.1*1.0+pr['A1']*1.2/pr['A2']*0.01; kappa=1.0
+slope=-S_inf/(pr['A5']*3.0*kappa)
+print("far-field slope H'(inf) predicted = -S_inf/(A5 Pr kappa) =",slope)
+json.dump(dict(rows=rows,predicted_Hprime_inf=slope),open(DATA / 'energy_curved_drift.json','w'),indent=1)

@@ -8,7 +8,7 @@ from scipy.optimize import brentq
 from scipy.integrate import quad
 from scipy.special import pbdv
 from closures import closure_value, dilute_coeff
-from exact_source_solution import Phi, elasticity_exact, mu_star, H_family
+from exact_source_solution import Phi, nu_selected, elasticity_exact, mu_star, H_family
 from exact_hermite_check import nu_hermite, nu_bvp
 from sourcefree_quadrature import w1_flow, w2_flow, nu_and_elasticity
 from independent_pressure_solver import parent_solve
@@ -116,7 +116,7 @@ chk("Nu*(mu=2.5) equals 6 pi / Gamma(1/4)^2", mp.sqrt(2) * Phi(2.5) - 6 * mp.pi 
 chk_true("Nu*(mu=2.5) in certified interval (1.4338, 1.4342)", 1.4338 < mp.sqrt(2) * Phi(2.5) < 1.4342)
 for _r, (_a, _b) in ((1.0, (0.39665, 0.39675)), (0.7, (0.31975, 0.31985)), (0.5, (0.25455, 0.25465))):
     chk_true(f"mu*(A6/D={_r}) in certified interval ({_a}, {_b})", _a < mu_star(_r) < _b)
-chk_true("Nu* = 0 at odd mu (S = 0): mu = 1, 3, 5", all(abs(mp.gamma(1 - mp.mpf(_m) / 2) * mp.rgamma((1 - mp.mpf(_m)) / 2)) < 1e-25 for _m in (1, 3, 5)))
+chk_true("Nu* = 0 at odd mu (S = 0): solver nu_selected at mu = 1, 3, 5", all(abs(nu_selected(_m, 1, 1)) < 1e-25 for _m in (1, 3, 5)))
 chk("truncation error D/I(L) for F = xi (mu=0.69, L=4)", 1.65 / quad(lambda _s: math.exp(-(10 / 33) * _s * _s) / float(SE.H_sel(_s, 0.69, 20 / 33)) ** 2, 0, 4.0, limit=400)[0], 0.01050, 5e-5)
 chk_true("selected solution changes sign at mu=2.5", T.min_fast_exact(2.5, 1.0) < -0.5)
 chk_true("selected solution positive at mu=1.9", T.min_fast_exact(1.9, 1.0) > 0)

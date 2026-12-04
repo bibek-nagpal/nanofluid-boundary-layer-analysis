@@ -58,8 +58,11 @@ def critical_B(Pr, A6=A6_0, Ra=RA, L=12.0):
         y0 = [1.0, (-eps * FL_ + (mu - 1) / FL_)]
         s = solve_ivp(lambda t, y: [y[1], -eps * float(F_of(t)) * y[1] - q * y[0]], [L, 0.0], y0, rtol=1e-11, atol=1e-14, method="DOP853")
         return s.y[0, -1]
-    Bs = np.linspace(0.01, 12.0, 240); vals = [H0(b) for b in Bs]
-    for i in range(len(Bs) - 1):
-        if np.sign(vals[i]) != np.sign(vals[i + 1]):
-            return float(brentq(H0, Bs[i], Bs[i + 1], xtol=1e-10))
+    lo = 0.01
+    f_lo = H0(lo)
+    while lo < 500.0:                      # march upward (5% steps) to the first sign change of H_f(0)
+        hi = 1.05 * lo + 0.02; f_hi = H0(hi)
+        if np.sign(f_lo) != np.sign(f_hi):
+            return float(brentq(H0, lo, hi, xtol=1e-10))
+        lo, f_lo = hi, f_hi
     return float("nan")

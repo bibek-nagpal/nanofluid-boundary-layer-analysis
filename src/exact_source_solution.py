@@ -17,7 +17,10 @@ mp.mp.dps = 30
 
 
 def Phi(mu):
-    return mp.gamma(1 - mu / 2) / mp.gamma((1 - mu) / 2)
+    """Gamma(1 - mu/2) / Gamma((1 - mu)/2), written with the reciprocal Gamma function so that it is
+    exactly 0 at odd mu (where Gamma((1 - mu)/2) has a pole); undefined at mu = 2, 4, ... (resonance)."""
+    mu = mp.mpf(mu)
+    return mp.gamma(1 - mu / 2) * mp.rgamma((1 - mu) / 2)
 
 
 def nu_selected(mu, A5Pr, D):
