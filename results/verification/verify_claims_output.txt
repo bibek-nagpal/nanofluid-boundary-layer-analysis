@@ -96,7 +96,7 @@ PASS  Nu*(mu=2.5) in certified interval (1.4338, 1.4342)
 PASS  mu*(A6/D=1.0) in certified interval (0.39665, 0.39675)
 PASS  mu*(A6/D=0.7) in certified interval (0.31975, 0.31985)
 PASS  mu*(A6/D=0.5) in certified interval (0.25455, 0.25465)
-PASS  Nu* = 0 at odd mu (S = 0): mu = 1, 3, 5
+PASS  Nu* = 0 at odd mu (S = 0): solver nu_selected at mu = 1, 3, 5
 PASS  truncation error D/I(L) for F = xi (mu=0.69, L=4): computed 0.0105023798, quoted 0.0105
 PASS  selected solution changes sign at mu=2.5
 PASS  selected solution positive at mu=1.9
