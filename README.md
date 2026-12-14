@@ -89,7 +89,7 @@ are copies of the PDFs in `results/figures/`.
 about 17,000 lines; only the standard axioms `propext`, `Classical.choice`, `Quot.sound`; kernel replay
 with `leanchecker`. The Lean code was written by an AI agent under the author's direction; the
 faithfulness of its statements to the paper was self-assessed by the agent and has not yet been
-independently reviewed. The paper cites version 1.0.0, commit d7056c9.
+independently reviewed. The paper cites version 1.0.0, commit 71a5a6e.
 
 ## Licence
 - Code (`src/`, `experiments/`, `tests/`): MIT, see `LICENSE`.
